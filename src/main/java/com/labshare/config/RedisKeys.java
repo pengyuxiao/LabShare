@@ -1,0 +1,3 @@
+package com.labshare.config;
+import org.springframework.stereotype.Component;
+@Component public class RedisKeys { public String resource(long id){return "labshare:resource:"+id;} public String recommendation(long userId,int version){return "labshare:recommend:"+userId+":"+version;} public String capacity(long id){return "labshare:capacity:"+id;} public String waiting(long id){return "labshare:waiting:"+id;} public String reservationLock(long id){return "labshare:lock:reservation:"+id;} public String schedulerLock(String job){return "labshare:lock:scheduler:"+job;} public String mqConsumed(String id){return "labshare:mq:consumed:"+id;} }

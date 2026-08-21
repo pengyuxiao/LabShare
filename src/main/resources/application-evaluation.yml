@@ -1,0 +1,5 @@
+labshare:
+  evaluation:
+    mq:
+      enabled: true
+      fail-next-publish: false

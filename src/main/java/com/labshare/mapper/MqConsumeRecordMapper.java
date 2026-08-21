@@ -1,0 +1,1 @@
+package com.labshare.mapper; import com.baomidou.mybatisplus.core.mapper.BaseMapper; import com.labshare.entity.MqConsumeRecord; public interface MqConsumeRecordMapper extends BaseMapper<MqConsumeRecord> {}

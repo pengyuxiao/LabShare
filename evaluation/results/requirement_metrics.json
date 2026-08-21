@@ -1,0 +1,40 @@
+{
+  "datasetSize": 100,
+  "realSamples": 0,
+  "fallbackRate": 1.0,
+  "successRate": 0.2,
+  "classification": {
+    "taskType": null,
+    "framework": null,
+    "trainingMethod": null,
+    "cudaRequired": null,
+    "multiGpuRequired": null
+  },
+  "numeric": {
+    "requiredGpuMemoryGb": {
+      "mae": null,
+      "exactMatchRate": null,
+      "hallucinatedFieldRate": 0
+    },
+    "minimumGpuCount": {
+      "mae": null,
+      "exactMatchRate": null,
+      "hallucinatedFieldRate": 0
+    },
+    "estimatedHours": {
+      "mae": null,
+      "exactMatchRate": null,
+      "hallucinatedFieldRate": 0
+    }
+  },
+  "recommendation": {
+    "precisionAt3": 0.0,
+    "recallAt3": 0.0,
+    "ndcgAt3": 0.0,
+    "mrr": 0
+  },
+  "latencyMs": {
+    "average": 40.620671000069706,
+    "p95": 71.88049999967916
+  }
+}

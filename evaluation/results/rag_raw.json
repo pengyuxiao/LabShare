@@ -1,0 +1,362 @@
+[
+  {
+    "id": "RAG-001",
+    "latencyMs": 39.48,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-002",
+    "latencyMs": 11.14,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-003",
+    "latencyMs": 11.24,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-004",
+    "latencyMs": 13.57,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-005",
+    "latencyMs": 35.1,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-006",
+    "latencyMs": 14.45,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-007",
+    "latencyMs": 17.0,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-008",
+    "latencyMs": 18.73,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-009",
+    "latencyMs": 35.91,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-010",
+    "latencyMs": 7.51,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-011",
+    "latencyMs": 27.86,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-012",
+    "latencyMs": 36.4,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-013",
+    "latencyMs": 27.95,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-014",
+    "latencyMs": 11.72,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-015",
+    "latencyMs": 22.49,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-016",
+    "latencyMs": 25.91,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-017",
+    "latencyMs": 31.03,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-018",
+    "latencyMs": 29.52,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-019",
+    "latencyMs": 14.41,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-020",
+    "latencyMs": 15.77,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-021",
+    "latencyMs": 36.02,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-022",
+    "latencyMs": 18.95,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-023",
+    "latencyMs": 15.08,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-024",
+    "latencyMs": 54.21,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-025",
+    "latencyMs": 77.04,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-026",
+    "latencyMs": 45.13,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-027",
+    "latencyMs": 44.92,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-028",
+    "latencyMs": 41.52,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-029",
+    "latencyMs": 14.76,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-030",
+    "latencyMs": 44.7,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-031",
+    "latencyMs": 11.42,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-032",
+    "latencyMs": 13.73,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-033",
+    "latencyMs": 32.1,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-034",
+    "latencyMs": 29.81,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-035",
+    "latencyMs": 11.21,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-036",
+    "latencyMs": 33.98,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-037",
+    "latencyMs": 28.22,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-038",
+    "latencyMs": 31.34,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-039",
+    "latencyMs": 42.13,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-040",
+    "latencyMs": 20.59,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-041",
+    "latencyMs": 26.58,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-042",
+    "latencyMs": 37.92,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-043",
+    "latencyMs": 17.33,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-044",
+    "latencyMs": 17.25,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-045",
+    "latencyMs": 14.72,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-046",
+    "latencyMs": 46.13,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-047",
+    "latencyMs": 18.35,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-048",
+    "latencyMs": 16.22,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-049",
+    "latencyMs": 8.04,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-050",
+    "latencyMs": 6.74,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-051",
+    "latencyMs": 30.18,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-052",
+    "latencyMs": 16.98,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-053",
+    "latencyMs": 23.16,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-054",
+    "latencyMs": 22.49,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-055",
+    "latencyMs": 14.09,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-056",
+    "latencyMs": 10.89,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-057",
+    "latencyMs": 17.02,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-058",
+    "latencyMs": 11.29,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-059",
+    "latencyMs": 33.89,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "RAG-060",
+    "latencyMs": 14.95,
+    "error": "HTTPError",
+    "response": null
+  }
+]

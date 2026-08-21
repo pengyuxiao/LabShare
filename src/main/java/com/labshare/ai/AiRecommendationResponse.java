@@ -1,0 +1,1 @@
+package com.labshare.ai;import com.labshare.vo.ResourceRecommendation;import java.util.*;public record AiRecommendationResponse(RequirementParseResult parsedRequirement,List<ResourceRecommendation> recommendations,Map<Long,List<String>> relatedGuides){}

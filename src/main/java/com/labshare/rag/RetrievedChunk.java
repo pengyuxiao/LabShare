@@ -1,0 +1,1 @@
+package com.labshare.rag;public record RetrievedChunk(Long documentId,Long resourceId,String fileName,String section,int chunkIndex,String content,double vectorScore,double keywordScore,double resourceScore,double finalScore){}

@@ -1,0 +1,1292 @@
+[
+  {
+    "id": "REC-001",
+    "latencyMs": 79.49,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-002",
+    "latencyMs": 101.52,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-003",
+    "latencyMs": 48.25,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-004",
+    "latencyMs": 64.63,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-005",
+    "latencyMs": 80.46,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-006",
+    "latencyMs": 62.03,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-007",
+    "latencyMs": 51.46,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-008",
+    "latencyMs": 34.65,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-009",
+    "latencyMs": 47.47,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-010",
+    "latencyMs": 43.04,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-011",
+    "latencyMs": 35.56,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-012",
+    "latencyMs": 52.72,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-013",
+    "latencyMs": 61.59,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-014",
+    "latencyMs": 39.03,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-015",
+    "latencyMs": 108.59,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-016",
+    "latencyMs": 41.45,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-017",
+    "latencyMs": 63.92,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-018",
+    "latencyMs": 46.43,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-019",
+    "latencyMs": 57.98,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-020",
+    "latencyMs": 45.84,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-021",
+    "latencyMs": 30.19,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-022",
+    "latencyMs": 32.22,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-023",
+    "latencyMs": 42.65,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-024",
+    "latencyMs": 52.97,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-025",
+    "latencyMs": 44.83,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-026",
+    "latencyMs": 33.53,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-027",
+    "latencyMs": 67.85,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-028",
+    "latencyMs": 29.98,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-029",
+    "latencyMs": 45.79,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-030",
+    "latencyMs": 36.97,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-031",
+    "latencyMs": 28.01,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-032",
+    "latencyMs": 45.5,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-033",
+    "latencyMs": 30.31,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-034",
+    "latencyMs": 30.03,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-035",
+    "latencyMs": 28.66,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-036",
+    "latencyMs": 25.9,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-037",
+    "latencyMs": 20.51,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-038",
+    "latencyMs": 31.04,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-039",
+    "latencyMs": 77.57,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-040",
+    "latencyMs": 33.36,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-041",
+    "latencyMs": 35.51,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-042",
+    "latencyMs": 33.91,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-043",
+    "latencyMs": 47.98,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-044",
+    "latencyMs": 32.45,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-045",
+    "latencyMs": 47.05,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-046",
+    "latencyMs": 36.11,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-047",
+    "latencyMs": 51.5,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-048",
+    "latencyMs": 17.36,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-049",
+    "latencyMs": 37.22,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-050",
+    "latencyMs": 28.23,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-051",
+    "latencyMs": 50.2,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-052",
+    "latencyMs": 71.88,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-053",
+    "latencyMs": 22.46,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-054",
+    "latencyMs": 32.26,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-055",
+    "latencyMs": 25.98,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-056",
+    "latencyMs": 14.46,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-057",
+    "latencyMs": 60.53,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-058",
+    "latencyMs": 22.95,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-059",
+    "latencyMs": 38.56,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-060",
+    "latencyMs": 39.74,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-061",
+    "latencyMs": 52.0,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-062",
+    "latencyMs": 26.61,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-063",
+    "latencyMs": 27.55,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-064",
+    "latencyMs": 20.97,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-065",
+    "latencyMs": 18.31,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-066",
+    "latencyMs": 63.09,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-067",
+    "latencyMs": 30.73,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-068",
+    "latencyMs": 27.83,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-069",
+    "latencyMs": 34.83,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-070",
+    "latencyMs": 30.55,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-071",
+    "latencyMs": 70.7,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-072",
+    "latencyMs": 34.22,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-073",
+    "latencyMs": 17.12,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-074",
+    "latencyMs": 48.82,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-075",
+    "latencyMs": 22.86,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-076",
+    "latencyMs": 25.09,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-077",
+    "latencyMs": 48.91,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-078",
+    "latencyMs": 21.02,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-079",
+    "latencyMs": 37.62,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-080",
+    "latencyMs": 42.5,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-081",
+    "latencyMs": 21.34,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-082",
+    "latencyMs": 20.4,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-083",
+    "latencyMs": 55.12,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-084",
+    "latencyMs": 31.49,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-085",
+    "latencyMs": 28.47,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-086",
+    "latencyMs": 42.54,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-087",
+    "latencyMs": 41.81,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-088",
+    "latencyMs": 36.77,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-089",
+    "latencyMs": 69.17,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-090",
+    "latencyMs": 25.63,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-091",
+    "latencyMs": 37.25,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "LLM_FINE_TUNING",
+            "framework": "PYTORCH",
+            "modelScale": "7B",
+            "trainingMethod": "QLORA",
+            "requiredGpuMemoryGb": 48,
+            "preferredGpuCount": 2,
+            "minimumGpuCount": 2,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 10,
+            "multiGpuRequired": true,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "检测到任务为 7B 参数高效微调",
+            "QLoRA 需要量化权重和训练状态空间，因此最低显存设置为 48GB",
+            "运行环境需要兼容 PYTORCH"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-092",
+    "latencyMs": 31.53,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-093",
+    "latencyMs": 38.14,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-094",
+    "latencyMs": 32.75,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-095",
+    "latencyMs": 39.48,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-096",
+    "latencyMs": 46.94,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-097",
+    "latencyMs": 21.68,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-098",
+    "latencyMs": 18.98,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "parsedRequirement": {
+          "requirement": {
+            "taskType": "GENERAL_COMPUTE",
+            "framework": "NONE",
+            "trainingMethod": "NOT_APPLICABLE",
+            "requiredGpuMemoryGb": 128,
+            "preferredGpuCount": 1,
+            "minimumGpuCount": 1,
+            "requiredCpuCores": 0,
+            "requiredMemoryGb": 0,
+            "estimatedHours": 3,
+            "multiGpuRequired": false,
+            "cudaRequired": true,
+            "preferredGpuModels": [
+              "A100",
+              "A800",
+              "H100"
+            ],
+            "confidence": 0.82
+          },
+          "explanation": [
+            "任务未明确要求多卡，优先推荐单卡大显存资源"
+          ],
+          "provider": "deterministic-mock",
+          "fallbackUsed": true
+        },
+        "recommendations": [],
+        "relatedGuides": {}
+      }
+    }
+  },
+  {
+    "id": "REC-099",
+    "latencyMs": 19.58,
+    "error": "HTTPError",
+    "response": null
+  },
+  {
+    "id": "REC-100",
+    "latencyMs": 21.3,
+    "error": "HTTPError",
+    "response": null
+  }
+]

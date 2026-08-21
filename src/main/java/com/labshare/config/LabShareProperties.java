@@ -1,0 +1,3 @@
+package com.labshare.config;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+@ConfigurationProperties(prefix="labshare") public record LabShareProperties(Recommendation recommendation,Waiting waiting,Outbox outbox){ public LabShareProperties{if(recommendation==null)recommendation=new Recommendation(30,true,7);if(waiting==null)waiting=new Waiting(.35,.30,.20,.15,10);if(outbox==null)outbox=new Outbox(100,5,30);} public record Recommendation(long cacheTtlMinutes,boolean preheatEnabled,int activeDays){} public record Waiting(double waitingTimeWeight,double requirementWeight,double fairnessWeight,double utilizationWeight,int offerMinutes){} public record Outbox(int batchSize,int maxRetries,int retrySeconds){} }

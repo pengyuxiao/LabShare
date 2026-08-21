@@ -1,0 +1,136 @@
+{
+  "requirement": {
+    "datasetSize": 100,
+    "realProviderSuccessRate": 1,
+    "fallbackRate": 0,
+    "fallbackReasons": {
+      "NONE": 100
+    },
+    "classification": {
+      "taskType": {
+        "accuracy": 0.94,
+        "macroPrecision": 0.868421052631579,
+        "macroRecall": 0.9,
+        "macroF1": 0.88125
+      },
+      "framework": {
+        "accuracy": 0.94,
+        "macroPrecision": 0.9,
+        "macroRecall": 0.9764705882352941,
+        "macroF1": 0.9208333333333333
+      },
+      "trainingMethod": {
+        "accuracy": 0.32,
+        "macroPrecision": 0.4032258064516129,
+        "macroRecall": 0.5,
+        "macroF1": 0.4318181818181818
+      },
+      "cudaRequired": {
+        "accuracy": 0.94,
+        "macroPrecision": 0.9032258064516129,
+        "macroRecall": 0.96,
+        "macroF1": 0.9255952380952381
+      },
+      "multiGpuRequired": {
+        "accuracy": 1,
+        "macroPrecision": 1.0,
+        "macroRecall": 1.0,
+        "macroF1": 1.0
+      }
+    },
+    "overallAccuracy": 0.828,
+    "overallMacroPrecision": 0.814974533106961,
+    "overallMacroRecall": 0.8672941176470588,
+    "overallMacroF1": 0.8318993506493506,
+    "numeric": {
+      "requiredGpuMemoryGb": {
+        "mae": 5.733333333333333,
+        "samples": 75
+      },
+      "minimumGpuCount": {
+        "mae": 0.06,
+        "samples": 100
+      },
+      "estimatedHours": {
+        "mae": 6.58,
+        "samples": 100
+      }
+    },
+    "parseFailureRate": 0,
+    "latencyMs": {
+      "p50": 3756.03410002077,
+      "p95": 4084.8493000085,
+      "p99": 4171.943599998485
+    },
+    "providerCalls": 100,
+    "retries": 0
+  },
+  "recommendation": {
+    "hardware": {
+      "precisionAt1": 0.93,
+      "precisionAt3": 0.7266666666666667,
+      "recallAt3": 0.84375,
+      "ndcgAt3": 1.0,
+      "ndcgAt5": 1.0,
+      "mrr": 0.93,
+      "hitRateAt1": 0.93,
+      "hitRateAt3": 0.93,
+      "hardConstraintViolationRate": 0.0,
+      "gpuWasteRatio": 0.22033333333333333
+    },
+    "hardware_availability": {
+      "precisionAt1": 0.93,
+      "precisionAt3": 0.7266666666666667,
+      "recallAt3": 0.84375,
+      "ndcgAt3": 1.0,
+      "ndcgAt5": 1.0,
+      "mrr": 0.93,
+      "hitRateAt1": 0.93,
+      "hitRateAt3": 0.93,
+      "hardConstraintViolationRate": 0.0,
+      "gpuWasteRatio": 0.22033333333333333
+    },
+    "full": {
+      "precisionAt1": 0.93,
+      "precisionAt3": 0.7266666666666667,
+      "recallAt3": 0.84375,
+      "ndcgAt3": 1.0,
+      "ndcgAt5": 1.0,
+      "mrr": 0.93,
+      "hitRateAt1": 0.93,
+      "hitRateAt3": 0.93,
+      "hardConstraintViolationRate": 0.0,
+      "gpuWasteRatio": 0.22033333333333333
+    }
+  },
+  "rag": {
+    "completed": 60,
+    "embeddingCallsReused": 60,
+    "hybrid": {
+      "recallAt1": 0.58,
+      "recallAt3": 0.8266666666666667,
+      "recallAt5": 0.9233333333333333,
+      "precisionAt3": 0.35333333333333333,
+      "mrr": 0.7803333333333333,
+      "ndcgAt3": 0.7633246611823845,
+      "ndcgAt5": 0.8035241508840579,
+      "singleDocumentRecallAt3": 0.825,
+      "crossDocumentRecallAt3": 0.8333333333333334,
+      "crossDocumentRecallAt5": 0.9166666666666666
+    },
+    "vectorOnly": "NOT_AVAILABLE_IN_SAVED_RAW",
+    "vectorKeyword": "NOT_AVAILABLE_IN_SAVED_RAW",
+    "answer": {
+      "completed": 60,
+      "unanswerableRejectionAccuracy": 1.0,
+      "answerAccuracy": "HUMAN_REVIEW_REQUIRED",
+      "faithfulness": "HUMAN_REVIEW_REQUIRED",
+      "hallucinationRate": "HUMAN_REVIEW_REQUIRED"
+    }
+  },
+  "datasetSha": {
+    "rag_eval_v3.json": "612c523cd37f97b8daa76fb9144e479ecca9fcd0a419172002313df664e12400",
+    "recommendation_eval_v3.json": "b96558b436e12993a8458d767eb004b31cfc595ce2890a6182debd9c4b869ae5",
+    "requirement_eval_v3.json": "271e90329cb2299e27d1141e6a581ce0ca46e7fd52a0a3168596fa251416e185"
+  }
+}

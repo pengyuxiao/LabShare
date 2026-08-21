@@ -1,0 +1,2 @@
+package com.labshare;import com.labshare.ai.*;import org.junit.jupiter.api.Test;import java.math.BigDecimal;import java.util.List;import static org.assertj.core.api.Assertions.*;
+class RequirementValidatorTest {@Test void rejectsAbsurdGpuMemory(){var r=new ResearchRequirement(TaskType.LLM_FINE_TUNING,AiFramework.PYTORCH,"7B",TrainingMethod.QLORA,999999,1,1,0,0,6,false,true,List.of("A100"),new BigDecimal(".9"));assertThatThrownBy(()->new RequirementValidator().validate(r)).isInstanceOf(IllegalArgumentException.class).hasMessageContaining("640");}}

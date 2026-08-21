@@ -1,0 +1,1 @@
+package com.labshare.mapper; import com.baomidou.mybatisplus.core.mapper.BaseMapper; import com.labshare.entity.Resource; import org.apache.ibatis.annotations.*; public interface ResourceMapper extends BaseMapper<Resource> { @Select("SELECT * FROM resource WHERE id=#{id} AND deleted=0 FOR UPDATE") Resource selectForUpdate(long id); }

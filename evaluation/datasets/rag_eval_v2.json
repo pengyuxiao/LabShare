@@ -1,0 +1,692 @@
+[
+  {
+    "id": "RAG-V2-001",
+    "question": "为什么会出现这个现象？我看到 GPU 不可用，但驱动命令能看到设备。（案例 1）",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process."
+    ]
+  },
+  {
+    "id": "RAG-V2-002",
+    "question": "我应该先检查哪些步骤？我不想中断其他用户的任务，如何安全处理？（案例 2）",
+    "relevantDocuments": [
+      "CUDA-Installation-Guide.md"
+    ],
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review."
+    ]
+  },
+  {
+    "id": "RAG-V2-003",
+    "question": "在这个场景下有什么限制？请结合我的预约、环境和运行时信息说明。（案例 3）",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-004",
+    "question": "两台机器协同失败怎么排查？我看到 GPU 不可用，但驱动命令能看到设备。（案例 4）",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval."
+    ]
+  },
+  {
+    "id": "RAG-V2-005",
+    "question": "怎样选择更合适的资源？我不想中断其他用户的任务，如何安全处理？（案例 5）",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-006",
+    "question": "为什么会出现这个现象？请结合我的预约、环境和运行时信息说明。（案例 6）",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration."
+    ]
+  },
+  {
+    "id": "RAG-V2-007",
+    "question": "我应该先检查哪些步骤？我看到 GPU 不可用，但驱动命令能看到设备。（案例 7）",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages."
+    ]
+  },
+  {
+    "id": "RAG-V2-008",
+    "question": "在这个场景下有什么限制？我不想中断其他用户的任务，如何安全处理？（案例 8）",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk."
+    ]
+  },
+  {
+    "id": "RAG-V2-009",
+    "question": "两台机器协同失败怎么排查？请结合我的预约、环境和运行时信息说明。（案例 9）",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account."
+    ]
+  },
+  {
+    "id": "RAG-V2-010",
+    "question": "怎样选择更合适的资源？我看到 GPU 不可用，但驱动命令能看到设备。（案例 10）",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification."
+    ]
+  },
+  {
+    "id": "RAG-V2-011",
+    "question": "为什么会出现这个现象？我不想中断其他用户的任务，如何安全处理？（案例 11）",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process."
+    ]
+  },
+  {
+    "id": "RAG-V2-012",
+    "question": "我应该先检查哪些步骤？请结合我的预约、环境和运行时信息说明。（案例 12）",
+    "relevantDocuments": [
+      "CUDA-Installation-Guide.md"
+    ],
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review."
+    ]
+  },
+  {
+    "id": "RAG-V2-013",
+    "question": "在这个场景下有什么限制？我看到 GPU 不可用，但驱动命令能看到设备。（案例 13）",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-014",
+    "question": "两台机器协同失败怎么排查？我不想中断其他用户的任务，如何安全处理？（案例 14）",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval."
+    ]
+  },
+  {
+    "id": "RAG-V2-015",
+    "question": "怎样选择更合适的资源？请结合我的预约、环境和运行时信息说明。（案例 15）",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-016",
+    "question": "为什么会出现这个现象？我看到 GPU 不可用，但驱动命令能看到设备。（案例 16）",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration."
+    ]
+  },
+  {
+    "id": "RAG-V2-017",
+    "question": "我应该先检查哪些步骤？我不想中断其他用户的任务，如何安全处理？（案例 17）",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages."
+    ]
+  },
+  {
+    "id": "RAG-V2-018",
+    "question": "在这个场景下有什么限制？请结合我的预约、环境和运行时信息说明。（案例 18）",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk."
+    ]
+  },
+  {
+    "id": "RAG-V2-019",
+    "question": "两台机器协同失败怎么排查？我看到 GPU 不可用，但驱动命令能看到设备。（案例 19）",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account."
+    ]
+  },
+  {
+    "id": "RAG-V2-020",
+    "question": "怎样选择更合适的资源？我不想中断其他用户的任务，如何安全处理？（案例 20）",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification."
+    ]
+  },
+  {
+    "id": "RAG-V2-021",
+    "question": "为什么会出现这个现象？请结合我的预约、环境和运行时信息说明。（案例 21）",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process."
+    ]
+  },
+  {
+    "id": "RAG-V2-022",
+    "question": "我应该先检查哪些步骤？我看到 GPU 不可用，但驱动命令能看到设备。（案例 22）",
+    "relevantDocuments": [
+      "CUDA-Installation-Guide.md"
+    ],
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review."
+    ]
+  },
+  {
+    "id": "RAG-V2-023",
+    "question": "在这个场景下有什么限制？我不想中断其他用户的任务，如何安全处理？（案例 23）",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-024",
+    "question": "两台机器协同失败怎么排查？请结合我的预约、环境和运行时信息说明。（案例 24）",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval."
+    ]
+  },
+  {
+    "id": "RAG-V2-025",
+    "question": "怎样选择更合适的资源？我看到 GPU 不可用，但驱动命令能看到设备。（案例 25）",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-026",
+    "question": "为什么会出现这个现象？我不想中断其他用户的任务，如何安全处理？（案例 26）",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration."
+    ]
+  },
+  {
+    "id": "RAG-V2-027",
+    "question": "我应该先检查哪些步骤？请结合我的预约、环境和运行时信息说明。（案例 27）",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages."
+    ]
+  },
+  {
+    "id": "RAG-V2-028",
+    "question": "在这个场景下有什么限制？我看到 GPU 不可用，但驱动命令能看到设备。（案例 28）",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk."
+    ]
+  },
+  {
+    "id": "RAG-V2-029",
+    "question": "两台机器协同失败怎么排查？我不想中断其他用户的任务，如何安全处理？（案例 29）",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account."
+    ]
+  },
+  {
+    "id": "RAG-V2-030",
+    "question": "怎样选择更合适的资源？请结合我的预约、环境和运行时信息说明。（案例 30）",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification."
+    ]
+  },
+  {
+    "id": "RAG-V2-031",
+    "question": "为什么会出现这个现象？我看到 GPU 不可用，但驱动命令能看到设备。（案例 31）",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process."
+    ]
+  },
+  {
+    "id": "RAG-V2-032",
+    "question": "我应该先检查哪些步骤？我不想中断其他用户的任务，如何安全处理？（案例 32）",
+    "relevantDocuments": [
+      "CUDA-Installation-Guide.md"
+    ],
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review."
+    ]
+  },
+  {
+    "id": "RAG-V2-033",
+    "question": "在这个场景下有什么限制？请结合我的预约、环境和运行时信息说明。（案例 33）",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-034",
+    "question": "两台机器协同失败怎么排查？我看到 GPU 不可用，但驱动命令能看到设备。（案例 34）",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval."
+    ]
+  },
+  {
+    "id": "RAG-V2-035",
+    "question": "怎样选择更合适的资源？我不想中断其他用户的任务，如何安全处理？（案例 35）",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-036",
+    "question": "为什么会出现这个现象？请结合我的预约、环境和运行时信息说明。（案例 36）",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration."
+    ]
+  },
+  {
+    "id": "RAG-V2-037",
+    "question": "我应该先检查哪些步骤？我看到 GPU 不可用，但驱动命令能看到设备。（案例 37）",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages."
+    ]
+  },
+  {
+    "id": "RAG-V2-038",
+    "question": "在这个场景下有什么限制？我不想中断其他用户的任务，如何安全处理？（案例 38）",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk."
+    ]
+  },
+  {
+    "id": "RAG-V2-039",
+    "question": "两台机器协同失败怎么排查？请结合我的预约、环境和运行时信息说明。（案例 39）",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account."
+    ]
+  },
+  {
+    "id": "RAG-V2-040",
+    "question": "怎样选择更合适的资源？我看到 GPU 不可用，但驱动命令能看到设备。（案例 40）",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification."
+    ]
+  },
+  {
+    "id": "RAG-V2-041",
+    "question": "为什么会出现这个现象？我不想中断其他用户的任务，如何安全处理？（案例 41）",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md",
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process."
+    ]
+  },
+  {
+    "id": "RAG-V2-042",
+    "question": "我应该先检查哪些步骤？请结合我的预约、环境和运行时信息说明。（案例 42）",
+    "relevantDocuments": [
+      "CUDA-Installation-Guide.md",
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review."
+    ]
+  },
+  {
+    "id": "RAG-V2-043",
+    "question": "在这个场景下有什么限制？我看到 GPU 不可用，但驱动命令能看到设备。（案例 43）",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md",
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-044",
+    "question": "两台机器协同失败怎么排查？我不想中断其他用户的任务，如何安全处理？（案例 44）",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md",
+      "PyTorch-Environment-Setup.md"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval."
+    ]
+  },
+  {
+    "id": "RAG-V2-045",
+    "question": "怎样选择更合适的资源？请结合我的预约、环境和运行时信息说明。（案例 45）",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md",
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation."
+    ]
+  },
+  {
+    "id": "RAG-V2-046",
+    "question": "为什么会出现这个现象？我看到 GPU 不可用，但驱动命令能看到设备。（案例 46）",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md",
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration."
+    ]
+  },
+  {
+    "id": "RAG-V2-047",
+    "question": "我应该先检查哪些步骤？我不想中断其他用户的任务，如何安全处理？（案例 47）",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md",
+      "SSH-Usage-Guide.md"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages."
+    ]
+  },
+  {
+    "id": "RAG-V2-048",
+    "question": "在这个场景下有什么限制？请结合我的预约、环境和运行时信息说明。（案例 48）",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md",
+      "A100-Server-Usage-Guide.md"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk."
+    ]
+  },
+  {
+    "id": "RAG-V2-049",
+    "question": "两台机器协同失败怎么排查？我看到 GPU 不可用，但驱动命令能看到设备。（案例 49）",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md",
+      "CUDA-Installation-Guide.md"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account."
+    ]
+  },
+  {
+    "id": "RAG-V2-050",
+    "question": "怎样选择更合适的资源？我不想中断其他用户的任务，如何安全处理？（案例 50）",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md",
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification."
+    ]
+  },
+  {
+    "id": "RAG-V2-051",
+    "question": "如何给显微镜校准？（问题 1）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-052",
+    "question": "PCR 引物怎样设计？（问题 2）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-053",
+    "question": "量子化学试剂如何配制？（问题 3）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-054",
+    "question": "如何给显微镜校准？（问题 4）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-055",
+    "question": "PCR 引物怎样设计？（问题 5）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-056",
+    "question": "量子化学试剂如何配制？（问题 6）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-057",
+    "question": "如何给显微镜校准？（问题 7）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-058",
+    "question": "PCR 引物怎样设计？（问题 8）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-059",
+    "question": "量子化学试剂如何配制？（问题 9）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  },
+  {
+    "id": "RAG-V2-060",
+    "question": "如何给显微镜校准？（问题 10）",
+    "relevantDocuments": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "keyFacts": []
+  }
+]

@@ -1,0 +1,2 @@
+# GPU Resource Reservation Policy
+Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.

@@ -1,0 +1,6 @@
+{
+  "command": "D:\\LabShare\\.tools\\apache-maven-3.9.9\\bin\\mvn.cmd -Dmaven.repo.local=D:\\LabShare\\.m2\\repository -Dtest=AiRequirementParserTest test",
+  "exitCode": 0,
+  "buildSuccess": true,
+  "tail": "le) @ labshare ---\n[INFO] Nothing to compile - all classes are up to date.\n[INFO] \n[INFO] --- surefire:3.2.5:test (default-test) @ labshare ---\n[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider\n[INFO] \n[INFO] -------------------------------------------------------\n[INFO]  T E S T S\n[INFO] -------------------------------------------------------\n[INFO] Running com.labshare.AiRequirementParserTest\n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.104 s -- in com.labshare.AiRequirementParserTest\n[INFO] \n[INFO] Results:\n[INFO] \n[INFO] Tests run: 1, Failures: 0, Errors: 0, Skipped: 0\n[INFO] \n[INFO] ------------------------------------------------------------------------\n[INFO] BUILD SUCCESS\n[INFO] ------------------------------------------------------------------------\n[INFO] Total time:  10.626 s\n[INFO] Finished at: 2026-08-19T04:39:10+08:00\n[INFO] ------------------------------------------------------------------------\n"
+}

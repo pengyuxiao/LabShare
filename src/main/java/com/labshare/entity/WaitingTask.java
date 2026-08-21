@@ -1,0 +1,3 @@
+package com.labshare.entity;
+import com.baomidou.mybatisplus.annotation.TableName; import lombok.*; import java.time.LocalDateTime;
+@Data @EqualsAndHashCode(callSuper=true) @TableName("waiting_task") public class WaitingTask extends BaseEntity { private Long userId; private Long resourceId; private Long reservationId; private Double priorityScore; private LocalDateTime waitingSince; private String status; private LocalDateTime holdUntil; private LocalDateTime requestedStartTime; private LocalDateTime requestedEndTime; private Integer capacity; private Double requirementMatch; private Double fairnessScore; private Double utilizationScore; }

@@ -1,0 +1,2 @@
+# Docker GPU Usage Guide
+Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.

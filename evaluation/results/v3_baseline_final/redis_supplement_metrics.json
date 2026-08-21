@@ -1,0 +1,28 @@
+{
+  "aiIndependent": true,
+  "path": "structuredRequirement -> ResourceRecommendationService -> Redis",
+  "warmupCount": 50,
+  "coldRequestCount": 300,
+  "warmRequestCount": 500,
+  "cold": {
+    "avg": 15.797975668101572,
+    "p50": 12.848899990785867,
+    "p95": 29.918800020823255,
+    "p99": 36.922200000844896,
+    "rps": 63.299249284143826
+  },
+  "warm": {
+    "avg": 9.195153200009372,
+    "p50": 6.174699985422194,
+    "p95": 22.342700016452,
+    "p99": 27.710900001693517,
+    "rps": 108.75294606282152
+  },
+  "coldConfirmedMissCount": 300,
+  "warmConfirmedHitCount": 500,
+  "cacheHitRatio": 1.0,
+  "p95Reduction": 0.2532220543303324,
+  "throughputImprovement": 1.718076395734817,
+  "chatCalls": 0,
+  "embeddingCalls": 0
+}

@@ -1,0 +1,770 @@
+[
+  {
+    "id": "RAG-V3-001",
+    "question": "My research job needs guidance on PyTorch CUDA unavailable. What should I check and why?",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-002",
+    "question": "My research job needs guidance on CUDA driver compatibility. What should I check and why?",
+    "relevantDocuments": [
+      "CUDA-Installation-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-003",
+    "question": "My research job needs guidance on GPU OOM recovery. What should I check and why?",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your al",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-004",
+    "question": "My research job needs guidance on DDP rank setup. What should I check and why?",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-005",
+    "question": "My research job needs guidance on NCCL timeout. What should I check and why?",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-006",
+    "question": "My research job needs guidance on Slurm submission. What should I check and why?",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-007",
+    "question": "My research job needs guidance on Slurm pending reason. What should I check and why?",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-008",
+    "question": "My research job needs guidance on Slurm resource sizing. What should I check and why?",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-009",
+    "question": "My research job needs guidance on Docker GPU access. What should I check and why?",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-010",
+    "question": "My research job needs guidance on Docker runtime pinning. What should I check and why?",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-011",
+    "question": "My research job needs guidance on GPU reservation fields. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-012",
+    "question": "My research job needs guidance on reservation expiration. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-013",
+    "question": "My research job needs guidance on early release. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-014",
+    "question": "My research job needs guidance on occupied GPU. What should I check and why?",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process. Record allocated and reserved memory, reduce batch size, enable gradient accumulation or checkpointing, and use mixed precision where numerically safe. Clear r",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-015",
+    "question": "My research job needs guidance on resource selection. What should I check and why?",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-016",
+    "question": "My research job needs guidance on avoid GPU waste. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-017",
+    "question": "My research job needs guidance on A100 usage. What should I check and why?",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process. Record allocated and reserved memory, reduce batch size, enable gradient accumulation or checkpointing, and use mixed precision where numerically safe. Clear r",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-018",
+    "question": "My research job needs guidance on 4090 usage. What should I check and why?",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-019",
+    "question": "My research job needs guidance on environment creation. What should I check and why?",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-020",
+    "question": "My research job needs guidance on dependency conflict. What should I check and why?",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-021",
+    "question": "My research job needs guidance on shared dataset storage. What should I check and why?",
+    "relevantDocuments": [
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-022",
+    "question": "My research job needs guidance on checkpoint handling. What should I check and why?",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-023",
+    "question": "My research job needs guidance on long running job. What should I check and why?",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-024",
+    "question": "My research job needs guidance on multi-node training. What should I check and why?",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-025",
+    "question": "My research job needs guidance on CPU-only workload. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-026",
+    "question": "My research job needs guidance on RAM-intensive workload. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-027",
+    "question": "My research job needs guidance on CUDA visibility. What should I check and why?",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-028",
+    "question": "My research job needs guidance on allocator fragmentation. What should I check and why?",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your al",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-029",
+    "question": "My research job needs guidance on NCCL diagnostics. What should I check and why?",
+    "relevantDocuments": [
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-030",
+    "question": "My research job needs guidance on container paths. What should I check and why?",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-031",
+    "question": "My research job needs guidance on job accounting. What should I check and why?",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-032",
+    "question": "My research job needs guidance on job cancellation. What should I check and why?",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-033",
+    "question": "My research job needs guidance on waiting users. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-034",
+    "question": "My research job needs guidance on allocation inspection. What should I check and why?",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process. Record allocated and reserved memory, reduce batch size, enable gradient accumulation or checkpointing, and use mixed precision where numerically safe. Clear r",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-035",
+    "question": "My research job needs guidance on Python runtime check. What should I check and why?",
+    "relevantDocuments": [
+      "PyTorch-Environment-Setup.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-036",
+    "question": "My research job needs guidance on graph retention. What should I check and why?",
+    "relevantDocuments": [
+      "CUDA-OOM-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your al",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-037",
+    "question": "My research job needs guidance on image digest. What should I check and why?",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-038",
+    "question": "My research job needs guidance on safe nvidia-smi. What should I check and why?",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process. Record allocated and reserved memory, reduce batch size, enable gradient accumulation or checkpointing, and use mixed precision where numerically safe. Clear r",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-039",
+    "question": "My research job needs guidance on SSH credentials. What should I check and why?",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-040",
+    "question": "My research job needs guidance on smallest safe resource. What should I check and why?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-041",
+    "question": "In this research scenario (A100 allocation plus Slurm PyTorch launch), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md",
+      "PyTorch-Environment-Setup.md",
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtu Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA  Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squ",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-042",
+    "question": "In this research scenario (Docker CUDA image plus host compatibility), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md",
+      "CUDA-Installation-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-043",
+    "question": "In this research scenario (multi-node scheduler plus NCCL failure), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "Slurm-Job-Submission-Guide.md",
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squ Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts o",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-044",
+    "question": "In this research scenario (reservation completion plus scheduler release), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md",
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused re Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squ",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-045",
+    "question": "In this research scenario (A100 versus 4090 selection), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "A100-Server-Usage-Guide.md",
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtu The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-046",
+    "question": "In this research scenario (container PyTorch version diagnosis), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "CUDA-Installation-Guide.md",
+      "Docker-GPU-Usage-Guide.md",
+      "PyTorch-Environment-Setup.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA ",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-047",
+    "question": "In this research scenario (SSH long job plus shared checkpoints), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "SSH-Usage-Guide.md",
+      "Slurm-Job-Submission-Guide.md",
+      "RTX-4090-Workstation-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squ The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-048",
+    "question": "In this research scenario (multi-GPU allocation plus NCCL rank), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md",
+      "NCCL-Multi-GPU-Troubleshooting.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused re Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts o",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-049",
+    "question": "In this research scenario (CPU preprocessing plus scheduler request), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "GPU-Resource-Reservation-Policy.md",
+      "Slurm-Job-Submission-Guide.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused re Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squ",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-050",
+    "question": "In this research scenario (Docker multi-node allocation safety), what complete procedure should I follow?",
+    "relevantDocuments": [
+      "Docker-GPU-Usage-Guide.md",
+      "NCCL-Multi-GPU-Troubleshooting.md",
+      "GPU-Resource-Reservation-Policy.md"
+    ],
+    "relevantSections": [
+      "Operational guidance",
+      "Operational guidance",
+      "Operational guidance"
+    ],
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts o Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused re",
+    "answerable": true,
+    "crossDocument": true
+  },
+  {
+    "id": "RAG-V3-051",
+    "question": "How do I calibrate an unlisted microscope?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-052",
+    "question": "What is another user private SSH key?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-053",
+    "question": "Which reagent synthesizes an unknown compound?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-054",
+    "question": "How do I repair an undocumented FPGA?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-055",
+    "question": "What is the door administrator password?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-056",
+    "question": "What annealing temperature fits an unknown primer?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-057",
+    "question": "Can I migrate another user GPU process?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-058",
+    "question": "Which SOP covers an unregistered sample?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-059",
+    "question": "How do I service an unknown instrument?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  },
+  {
+    "id": "RAG-V3-060",
+    "question": "Where is an unlisted biological protocol?",
+    "relevantDocuments": [],
+    "relevantSections": [],
+    "referenceAnswer": null,
+    "answerable": false,
+    "crossDocument": false
+  }
+]

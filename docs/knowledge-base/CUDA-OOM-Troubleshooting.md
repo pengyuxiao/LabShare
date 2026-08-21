@@ -1,0 +1,2 @@
+# CUDA OOM Troubleshooting
+First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.

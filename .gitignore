@@ -1,0 +1,10 @@
+/target/
+/.m2/
+/.m2-cache/
+/.tools/
+/apache-maven-*.zip
+/.idea/
+*.iml
+.env
+*.log
+data/

@@ -1,0 +1,2 @@
+package com.labshare;import com.labshare.config.RedisKeys;import org.junit.jupiter.api.Test;import static org.assertj.core.api.Assertions.assertThat;
+class RecommendationCacheTest {@Test void profileVersionNaturallyChangesCacheNamespace(){var keys=new RedisKeys();assertThat(keys.recommendation(7,3)).isEqualTo("labshare:recommend:7:3");assertThat(keys.recommendation(7,4)).isNotEqualTo(keys.recommendation(7,3));}}

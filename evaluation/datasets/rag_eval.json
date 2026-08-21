@@ -1,0 +1,702 @@
+[
+  {
+    "id": "RAG-001",
+    "question": "A100 Server Usage Guide 中关于“The A100 node provides 80 GB GPU”应如何处理？",
+    "relevantDocument": "A100-Server-Usage-Guide.md",
+    "relevantSection": "A100 Server Usage Guide",
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-002",
+    "question": "A100 Server Usage Guide 中关于“Record allocated and reserved me”应如何处理？",
+    "relevantDocument": "A100-Server-Usage-Guide.md",
+    "relevantSection": "A100 Server Usage Guide",
+    "referenceAnswer": "Record allocated and reserved memory, reduce batch size, enable gradient accumulation or checkpointing, and use mixed precision where numerically safe. Clear references to unused tensors. Do not assume an OOM is fixed by killing unrelated processes; contact the administrator when observed usage does not match the reservation.",
+    "answerable": true,
+    "keyFacts": [
+      "Record allocated and reserved memory, reduce batch size, enable gradient accumul"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-003",
+    "question": "A100 Server Usage Guide 中关于“The A100 node provides 80 GB GPU”应如何处理？",
+    "relevantDocument": "A100-Server-Usage-Guide.md",
+    "relevantSection": "A100 Server Usage Guide",
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-004",
+    "question": "A100 Server Usage Guide 中关于“Record allocated and reserved me”应如何处理？",
+    "relevantDocument": "A100-Server-Usage-Guide.md",
+    "relevantSection": "A100 Server Usage Guide",
+    "referenceAnswer": "Record allocated and reserved memory, reduce batch size, enable gradient accumulation or checkpointing, and use mixed precision where numerically safe. Clear references to unused tensors. Do not assume an OOM is fixed by killing unrelated processes; contact the administrator when observed usage does not match the reservation.",
+    "answerable": true,
+    "keyFacts": [
+      "Record allocated and reserved memory, reduce batch size, enable gradient accumul"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-005",
+    "question": "A100 Server Usage Guide 中关于“The A100 node provides 80 GB GPU”应如何处理？",
+    "relevantDocument": "A100-Server-Usage-Guide.md",
+    "relevantSection": "A100 Server Usage Guide",
+    "referenceAnswer": "The A100 node provides 80 GB GPU memory and is intended for large-model training. Verify the assigned reservation, select the documented CUDA module, and activate the project virtual environment before starting. Use `nvidia-smi` only for inspection; do not terminate another user's process.",
+    "answerable": true,
+    "keyFacts": [
+      "The A100 node provides 80 GB GPU memory and is intended for large-model training"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-006",
+    "question": "CUDA Installation Guide 中关于“CUDA compatibility depends on th”应如何处理？",
+    "relevantDocument": "CUDA-Installation-Guide.md",
+    "relevantSection": "CUDA Installation Guide",
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-007",
+    "question": "CUDA Installation Guide 中关于“CUDA compatibility depends on th”应如何处理？",
+    "relevantDocument": "CUDA-Installation-Guide.md",
+    "relevantSection": "CUDA Installation Guide",
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-008",
+    "question": "CUDA Installation Guide 中关于“CUDA compatibility depends on th”应如何处理？",
+    "relevantDocument": "CUDA-Installation-Guide.md",
+    "relevantSection": "CUDA Installation Guide",
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-009",
+    "question": "CUDA Installation Guide 中关于“CUDA compatibility depends on th”应如何处理？",
+    "relevantDocument": "CUDA-Installation-Guide.md",
+    "relevantSection": "CUDA Installation Guide",
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-010",
+    "question": "CUDA Installation Guide 中关于“CUDA compatibility depends on th”应如何处理？",
+    "relevantDocument": "CUDA-Installation-Guide.md",
+    "relevantSection": "CUDA Installation Guide",
+    "referenceAnswer": "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.",
+    "answerable": true,
+    "keyFacts": [
+      "CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-011",
+    "question": "CUDA OOM Troubleshooting 中关于“First identify whether failure o”应如何处理？",
+    "relevantDocument": "CUDA-OOM-Troubleshooting.md",
+    "relevantSection": "CUDA OOM Troubleshooting",
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backwa"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-012",
+    "question": "CUDA OOM Troubleshooting 中关于“First identify whether failure o”应如何处理？",
+    "relevantDocument": "CUDA-OOM-Troubleshooting.md",
+    "relevantSection": "CUDA OOM Troubleshooting",
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backwa"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-013",
+    "question": "CUDA OOM Troubleshooting 中关于“First identify whether failure o”应如何处理？",
+    "relevantDocument": "CUDA-OOM-Troubleshooting.md",
+    "relevantSection": "CUDA OOM Troubleshooting",
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backwa"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-014",
+    "question": "CUDA OOM Troubleshooting 中关于“First identify whether failure o”应如何处理？",
+    "relevantDocument": "CUDA-OOM-Troubleshooting.md",
+    "relevantSection": "CUDA OOM Troubleshooting",
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backwa"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-015",
+    "question": "CUDA OOM Troubleshooting 中关于“First identify whether failure o”应如何处理？",
+    "relevantDocument": "CUDA-OOM-Troubleshooting.md",
+    "relevantSection": "CUDA OOM Troubleshooting",
+    "referenceAnswer": "First identify whether failure occurs during model loading, forward pass, backward pass, or optimizer update. Reduce micro-batch size, use gradient accumulation, enable mixed precision, gradient checkpointing, or parameter-efficient methods such as QLoRA. Inspect tensor lifetimes and avoid retaining computation graphs. For fragmented memory, review allocator settings supported by the installed PyTorch version. Never kill processes outside your allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "First identify whether failure occurs during model loading, forward pass, backwa"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-016",
+    "question": "Docker GPU Usage Guide 中关于“Use an approved CUDA base image ”应如何处理？",
+    "relevantDocument": "Docker-GPU-Usage-Guide.md",
+    "relevantSection": "Docker GPU Usage Guide",
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDI"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-017",
+    "question": "Docker GPU Usage Guide 中关于“Use an approved CUDA base image ”应如何处理？",
+    "relevantDocument": "Docker-GPU-Usage-Guide.md",
+    "relevantSection": "Docker GPU Usage Guide",
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDI"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-018",
+    "question": "Docker GPU Usage Guide 中关于“Use an approved CUDA base image ”应如何处理？",
+    "relevantDocument": "Docker-GPU-Usage-Guide.md",
+    "relevantSection": "Docker GPU Usage Guide",
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDI"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-019",
+    "question": "Docker GPU Usage Guide 中关于“Use an approved CUDA base image ”应如何处理？",
+    "relevantDocument": "Docker-GPU-Usage-Guide.md",
+    "relevantSection": "Docker GPU Usage Guide",
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDI"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-020",
+    "question": "Docker GPU Usage Guide 中关于“Use an approved CUDA base image ”应如何处理？",
+    "relevantDocument": "Docker-GPU-Usage-Guide.md",
+    "relevantSection": "Docker GPU Usage Guide",
+    "referenceAnswer": "Use an approved CUDA base image and request only assigned GPUs through the NVIDIA container runtime. Mount project and dataset directories explicitly; avoid mounting sensitive host paths. Pin image tags or digests for reproducibility. Containers share the host kernel and do not replace reservation controls. Docker and sudo commands are advisory examples and require local administrator policy approval.",
+    "answerable": true,
+    "keyFacts": [
+      "Use an approved CUDA base image and request only assigned GPUs through the NVIDI"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-021",
+    "question": "GPU Resource Reservation Policy 中关于“Reservations must describe task ”应如何处理？",
+    "relevantDocument": "GPU-Resource-Reservation-Policy.md",
+    "relevantSection": "GPU Resource Reservation Policy",
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-022",
+    "question": "GPU Resource Reservation Policy 中关于“Reservations must describe task ”应如何处理？",
+    "relevantDocument": "GPU-Resource-Reservation-Policy.md",
+    "relevantSection": "GPU Resource Reservation Policy",
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-023",
+    "question": "GPU Resource Reservation Policy 中关于“Reservations must describe task ”应如何处理？",
+    "relevantDocument": "GPU-Resource-Reservation-Policy.md",
+    "relevantSection": "GPU Resource Reservation Policy",
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-024",
+    "question": "GPU Resource Reservation Policy 中关于“Reservations must describe task ”应如何处理？",
+    "relevantDocument": "GPU-Resource-Reservation-Policy.md",
+    "relevantSection": "GPU Resource Reservation Policy",
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-025",
+    "question": "GPU Resource Reservation Policy 中关于“Reservations must describe task ”应如何处理？",
+    "relevantDocument": "GPU-Resource-Reservation-Policy.md",
+    "relevantSection": "GPU Resource Reservation Policy",
+    "referenceAnswer": "Reservations must describe task type, expected duration, GPU memory, GPU count, and software environment. Use the smallest resource that safely satisfies the task. Cancel unused reservations promptly. Finished and expired reservations release capacity; waiting users may receive a ten-minute offer. Users must confirm an offer before it expires and must not access GPUs outside their allocation.",
+    "answerable": true,
+    "keyFacts": [
+      "Reservations must describe task type, expected duration, GPU memory, GPU count, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-026",
+    "question": "NCCL Multi GPU Troubleshooting 中关于“Confirm every process sees the i”应如何处理？",
+    "relevantDocument": "NCCL-Multi-GPU-Troubleshooting.md",
+    "relevantSection": "NCCL Multi GPU Troubleshooting",
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and l"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-027",
+    "question": "NCCL Multi GPU Troubleshooting 中关于“Confirm every process sees the i”应如何处理？",
+    "relevantDocument": "NCCL-Multi-GPU-Troubleshooting.md",
+    "relevantSection": "NCCL Multi GPU Troubleshooting",
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and l"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-028",
+    "question": "NCCL Multi GPU Troubleshooting 中关于“Confirm every process sees the i”应如何处理？",
+    "relevantDocument": "NCCL-Multi-GPU-Troubleshooting.md",
+    "relevantSection": "NCCL Multi GPU Troubleshooting",
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and l"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-029",
+    "question": "NCCL Multi GPU Troubleshooting 中关于“Confirm every process sees the i”应如何处理？",
+    "relevantDocument": "NCCL-Multi-GPU-Troubleshooting.md",
+    "relevantSection": "NCCL Multi GPU Troubleshooting",
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and l"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-030",
+    "question": "NCCL Multi GPU Troubleshooting 中关于“Confirm every process sees the i”应如何处理？",
+    "relevantDocument": "NCCL-Multi-GPU-Troubleshooting.md",
+    "relevantSection": "NCCL Multi GPU Troubleshooting",
+    "referenceAnswer": "Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.",
+    "answerable": true,
+    "keyFacts": [
+      "Confirm every process sees the intended GPU set and that rank, world size, and l"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-031",
+    "question": "PyTorch Environment Setup 中关于“Create an isolated Python enviro”应如何处理？",
+    "relevantDocument": "PyTorch-Environment-Setup.md",
+    "relevantSection": "PyTorch Environment Setup",
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-032",
+    "question": "PyTorch Environment Setup 中关于“Create an isolated Python enviro”应如何处理？",
+    "relevantDocument": "PyTorch-Environment-Setup.md",
+    "relevantSection": "PyTorch Environment Setup",
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-033",
+    "question": "PyTorch Environment Setup 中关于“Create an isolated Python enviro”应如何处理？",
+    "relevantDocument": "PyTorch-Environment-Setup.md",
+    "relevantSection": "PyTorch Environment Setup",
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-034",
+    "question": "PyTorch Environment Setup 中关于“Create an isolated Python enviro”应如何处理？",
+    "relevantDocument": "PyTorch-Environment-Setup.md",
+    "relevantSection": "PyTorch Environment Setup",
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-035",
+    "question": "PyTorch Environment Setup 中关于“Create an isolated Python enviro”应如何处理？",
+    "relevantDocument": "PyTorch-Environment-Setup.md",
+    "relevantSection": "PyTorch Environment Setup",
+    "referenceAnswer": "Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime. Validate with `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. Reproduce environments with a pinned requirements or lock file. A driver/runtime mismatch commonly appears as an unavailable GPU or unsupported kernel; compare the server guide before changing packages.",
+    "answerable": true,
+    "keyFacts": [
+      "Create an isolated Python environment and install the PyTorch build matching the"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-036",
+    "question": "RTX 4090 Workstation Guide 中关于“The RTX 4090 has 24 GB GPU memor”应如何处理？",
+    "relevantDocument": "RTX-4090-Workstation-Guide.md",
+    "relevantSection": "RTX 4090 Workstation Guide",
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-037",
+    "question": "RTX 4090 Workstation Guide 中关于“The RTX 4090 has 24 GB GPU memor”应如何处理？",
+    "relevantDocument": "RTX-4090-Workstation-Guide.md",
+    "relevantSection": "RTX 4090 Workstation Guide",
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-038",
+    "question": "RTX 4090 Workstation Guide 中关于“The RTX 4090 has 24 GB GPU memor”应如何处理？",
+    "relevantDocument": "RTX-4090-Workstation-Guide.md",
+    "relevantSection": "RTX 4090 Workstation Guide",
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-039",
+    "question": "RTX 4090 Workstation Guide 中关于“The RTX 4090 has 24 GB GPU memor”应如何处理？",
+    "relevantDocument": "RTX-4090-Workstation-Guide.md",
+    "relevantSection": "RTX 4090 Workstation Guide",
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-040",
+    "question": "RTX 4090 Workstation Guide 中关于“The RTX 4090 has 24 GB GPU memor”应如何处理？",
+    "relevantDocument": "RTX-4090-Workstation-Guide.md",
+    "relevantSection": "RTX 4090 Workstation Guide",
+    "referenceAnswer": "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.",
+    "answerable": true,
+    "keyFacts": [
+      "The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-041",
+    "question": "Slurm Job Submission Guide 中关于“Specify the GPU count, CPU cores”应如何处理？",
+    "relevantDocument": "Slurm-Job-Submission-Guide.md",
+    "relevantSection": "Slurm Job Submission Guide",
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-042",
+    "question": "Slurm Job Submission Guide 中关于“Specify the GPU count, CPU cores”应如何处理？",
+    "relevantDocument": "Slurm-Job-Submission-Guide.md",
+    "relevantSection": "Slurm Job Submission Guide",
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-043",
+    "question": "Slurm Job Submission Guide 中关于“Specify the GPU count, CPU cores”应如何处理？",
+    "relevantDocument": "Slurm-Job-Submission-Guide.md",
+    "relevantSection": "Slurm Job Submission Guide",
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-044",
+    "question": "Slurm Job Submission Guide 中关于“Specify the GPU count, CPU cores”应如何处理？",
+    "relevantDocument": "Slurm-Job-Submission-Guide.md",
+    "relevantSection": "Slurm Job Submission Guide",
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-045",
+    "question": "Slurm Job Submission Guide 中关于“Specify the GPU count, CPU cores”应如何处理？",
+    "relevantDocument": "Slurm-Job-Submission-Guide.md",
+    "relevantSection": "Slurm Job Submission Guide",
+    "referenceAnswer": "Specify the GPU count, CPU cores, memory, wall time, partition, and output path in the job script. Request realistic limits so the scheduler can place the job efficiently. Use `squeue` to inspect state and `sacct` for completed-job accounting. A pending reason explains unavailable resources or policy limits. Cancel only jobs that belong to your account.",
+    "answerable": true,
+    "keyFacts": [
+      "Specify the GPU count, CPU cores, memory, wall time, partition, and output path "
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-046",
+    "question": "SSH Usage Guide 中关于“Use a personal SSH key protected”应如何处理？",
+    "relevantDocument": "SSH-Usage-Guide.md",
+    "relevantSection": "SSH Usage Guide",
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by th"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-047",
+    "question": "SSH Usage Guide 中关于“Use a personal SSH key protected”应如何处理？",
+    "relevantDocument": "SSH-Usage-Guide.md",
+    "relevantSection": "SSH Usage Guide",
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by th"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-048",
+    "question": "SSH Usage Guide 中关于“Use a personal SSH key protected”应如何处理？",
+    "relevantDocument": "SSH-Usage-Guide.md",
+    "relevantSection": "SSH Usage Guide",
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by th"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-049",
+    "question": "SSH Usage Guide 中关于“Use a personal SSH key protected”应如何处理？",
+    "relevantDocument": "SSH-Usage-Guide.md",
+    "relevantSection": "SSH Usage Guide",
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by th"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-050",
+    "question": "SSH Usage Guide 中关于“Use a personal SSH key protected”应如何处理？",
+    "relevantDocument": "SSH-Usage-Guide.md",
+    "relevantSection": "SSH Usage Guide",
+    "referenceAnswer": "Use a personal SSH key protected by a passphrase and the hostname supplied by the laboratory. Do not share private keys or embed credentials in scripts. Use an SSH config alias for approved usernames and ports. Long-running work should be submitted through the scheduler rather than depending on an interactive terminal. Report host-key changes instead of bypassing verification.",
+    "answerable": true,
+    "keyFacts": [
+      "Use a personal SSH key protected by a passphrase and the hostname supplied by th"
+    ],
+    "human_label": null
+  },
+  {
+    "id": "RAG-051",
+    "question": "量子化学试剂如何配制？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-052",
+    "question": "显微镜镜头如何校准？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-053",
+    "question": "细胞培养基怎样更换？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-054",
+    "question": "核磁共振仪如何调谐？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-055",
+    "question": "动物实验麻醉剂剂量是多少？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-056",
+    "question": "离心机转子如何灭菌？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-057",
+    "question": "PCR 引物怎样设计？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-058",
+    "question": "实验室酸碱滴定如何操作？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-059",
+    "question": "质谱样品如何制备？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  },
+  {
+    "id": "RAG-060",
+    "question": "超声波清洗器如何维修？",
+    "relevantDocument": null,
+    "relevantSection": null,
+    "referenceAnswer": "当前知识库中没有足够信息回答该问题。",
+    "answerable": false,
+    "keyFacts": [],
+    "human_label": null
+  }
+]

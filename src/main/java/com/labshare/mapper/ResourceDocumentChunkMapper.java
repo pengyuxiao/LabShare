@@ -1,0 +1,1 @@
+package com.labshare.mapper;import com.baomidou.mybatisplus.core.mapper.BaseMapper;import com.labshare.entity.ResourceDocumentChunk;public interface ResourceDocumentChunkMapper extends BaseMapper<ResourceDocumentChunk>{}

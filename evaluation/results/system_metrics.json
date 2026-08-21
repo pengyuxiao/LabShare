@@ -1,0 +1,17 @@
+{
+  "recommendationAblation": {
+    "scope": "91 requests with at least one hard-matching candidate; deterministic offline replay of production scoring",
+    "full": {"precisionAt3": 0.2930402930, "recallAt3": 0.5311355311, "ndcgAt3": 0.3838813989, "mrr": 0.5375457875},
+    "withoutWastePenalty": {"precisionAt3": 0.3846153846, "recallAt3": 0.6318681319, "ndcgAt3": 0.5231026531, "mrr": 0.6108058608},
+    "hardwareMatchOnly": {"precisionAt3": 0.4029304029, "recallAt3": 0.6593406593, "ndcgAt3": 0.5503905245, "mrr": 0.6108058608}
+  },
+  "gpuWaste": {"samples": 62, "fullAverageWasteRatio": 0.0935483871, "fullMedianWasteRatio": 0.0, "hardwareOnlyAverageWasteRatio": 0.4322580645, "hardwareOnlyMedianWasteRatio": 0.5, "relativeWasteReductionVsHardwareOnly": 0.7835820896, "seededRandomBaselineAverageWasteRatio": 0.2629032258},
+  "redisCache": {"totalRequests": 1000, "coldRequests": 500, "hitRequests": 500, "cacheHitRatio": 0.5, "coldAverageMs": 25.2557, "coldMedianMs": 25.1922, "coldP95Ms": 47.8457, "coldP99Ms": 58.8871, "coldThroughputRps": 39.5764, "hitAverageMs": 17.4233, "hitMedianMs": 10.7787, "hitP95Ms": 35.6581, "hitP99Ms": 38.2486, "hitThroughputRps": 57.3545, "p95Reduction": 0.254727, "speedup": 1.4495},
+  "reservationConcurrency": {
+    "50": {"reserved": 1, "waiting": 0, "rejected": 49, "errorRate": 0.98, "oversold": 0, "oversellRate": 0.0, "averageMs": 354.27, "p95Ms": 533.66, "p99Ms": 546.70, "qps": 84.98},
+    "100": {"reserved": 1, "waiting": 0, "rejected": 99, "errorRate": 0.99, "oversold": 0, "oversellRate": 0.0, "averageMs": 304.57, "p95Ms": 496.45, "p99Ms": 514.14, "qps": 164.97},
+    "200": {"reserved": 1, "waiting": 0, "rejected": 199, "errorRate": 0.995, "oversold": 0, "oversellRate": 0.0, "averageMs": 714.62, "p95Ms": 1179.89, "p99Ms": 1234.16, "qps": 139.79}
+  },
+  "mqReliability": {"outboxRetryObserved": true, "retryCount": 1, "recoveredToSent": true, "idempotencyRowsBefore": 13, "idempotencyRowsAfter": 13, "deadLetterQueueAfterRecovery": 0},
+  "ragRetrievalAblation": {"vectorOnly": "Not Evaluated", "vectorPlusKeyword": "Not Evaluated", "fullHybrid": {"recallAt1": 1.0, "recallAt3": 1.0, "recallAt5": 1.0, "mrr": 1.0}, "reason": "The public response exposes final scores only; component candidate scores were not recorded during the authorized run."}
+}

@@ -1,0 +1,2 @@
+# CUDA Installation Guide
+CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build. Application users should prefer the laboratory module or container image instead of modifying the host driver. Check driver capability with `nvidia-smi` and framework runtime information from Python. Installing a newer toolkit does not upgrade the kernel driver. Host-level installation requires administrator review.

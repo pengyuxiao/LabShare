@@ -1,0 +1,2 @@
+package com.labshare;import com.labshare.rag.KnowledgeRetrievalService;import org.junit.jupiter.api.Test;import org.springframework.beans.factory.annotation.Autowired;import static org.assertj.core.api.Assertions.assertThat;
+class VectorRetrievalTest extends IntegrationTestBase {@Autowired KnowledgeRetrievalService retrieval;@Test void retrievesCudaKnowledge(){var result=retrieval.retrieve("CUDA OOM PyTorch 显存不足",null,4);assertThat(result).isNotEmpty();assertThat(result.stream().map(x->x.fileName()+x.section())).anyMatch(x->x.toLowerCase().contains("cuda"));}}

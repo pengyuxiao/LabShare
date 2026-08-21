@@ -1,0 +1,43 @@
+{
+  "retry": {
+    "eventId": "evaluation-retry-9c376a7f-2551-457a-b848-d49dda27e589",
+    "attempts": 2,
+    "businessExecutions": 1,
+    "finalStatus": "SUCCESS"
+  },
+  "dlq": {
+    "published": 20,
+    "beforeCount": 0,
+    "afterCount": 0,
+    "dlqCount": 0,
+    "successRate": 0.0,
+    "eventIds": [
+      "evaluation-dlq-d9524cc6-0ba4-4ec0-9f35-11d482df3ded",
+      "evaluation-dlq-3c339417-62b1-4bc6-a5b3-7e4948724a3d",
+      "evaluation-dlq-dc581376-4352-4133-a1ff-c8a62a46ded2",
+      "evaluation-dlq-2a33bba4-db30-48e8-8cf7-44ec3cc5e024",
+      "evaluation-dlq-5951f9af-eb1d-4b63-8f39-fe954ecc8859",
+      "evaluation-dlq-ad0b51c3-9494-40af-a18e-3c1c69813f8c",
+      "evaluation-dlq-47cf5238-0455-40a0-8c28-feddf20bfc8b",
+      "evaluation-dlq-b2ddb269-d2a1-4dad-b792-71fda593feab",
+      "evaluation-dlq-18bac2b9-740f-4568-9dc6-bc03922d4dd7",
+      "evaluation-dlq-28303c85-9d6e-4517-9e77-a8512dd45f76",
+      "evaluation-dlq-75a4102e-f483-4f0c-9c05-5da5cf57c617",
+      "evaluation-dlq-781a60e2-a222-4515-8fca-e73dbe48060d",
+      "evaluation-dlq-8482add1-f08b-44a9-b618-2ba71933085f",
+      "evaluation-dlq-be96d215-23e0-4bc1-b8fd-3d7c19558301",
+      "evaluation-dlq-5d7d2c52-0e39-44ab-afde-e80d688c2c92",
+      "evaluation-dlq-79d178df-6ba7-446a-850a-d78c26a869b3",
+      "evaluation-dlq-c2d04b5e-7e73-45dd-9bd5-33e70ad96dbb",
+      "evaluation-dlq-53a571f3-0ca5-44ec-8567-2f4071508d9b",
+      "evaluation-dlq-dd742959-4d5f-4209-be73-0622d87d1fe5",
+      "evaluation-dlq-ac613536-9efb-493c-bb93-529c3f58ffb6"
+    ]
+  },
+  "outboxRetry": {
+    "finalStatus": "SENT",
+    "retryObserved": true
+  },
+  "chatCalls": 0,
+  "embeddingCalls": 0
+}

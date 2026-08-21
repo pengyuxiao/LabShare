@@ -1,0 +1,25 @@
+{
+  "completed": 60,
+  "embeddingCallsReused": 60,
+  "hybrid": {
+    "recallAt1": 0.58,
+    "recallAt3": 0.8266666666666667,
+    "recallAt5": 0.9233333333333333,
+    "precisionAt3": 0.35333333333333333,
+    "mrr": 0.7803333333333333,
+    "ndcgAt3": 0.7633246611823845,
+    "ndcgAt5": 0.8035241508840579,
+    "singleDocumentRecallAt3": 0.825,
+    "crossDocumentRecallAt3": 0.8333333333333334,
+    "crossDocumentRecallAt5": 0.9166666666666666
+  },
+  "vectorOnly": "NOT_AVAILABLE_IN_SAVED_RAW",
+  "vectorKeyword": "NOT_AVAILABLE_IN_SAVED_RAW",
+  "answer": {
+    "completed": 60,
+    "unanswerableRejectionAccuracy": 1.0,
+    "answerAccuracy": "HUMAN_REVIEW_REQUIRED",
+    "faithfulness": "HUMAN_REVIEW_REQUIRED",
+    "hallucinationRate": "HUMAN_REVIEW_REQUIRED"
+  }
+}

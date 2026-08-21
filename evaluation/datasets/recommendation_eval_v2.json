@@ -1,0 +1,2917 @@
+[
+  {
+    "id": "REC-V2-001",
+    "query": "请安排 llm fine tuning，PyTorch 环境，采用 LoRA，显存至少 24 GB、1 张卡，预计 8 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-002",
+    "query": "请安排 llm fine tuning，PyTorch 环境，采用 QLoRA，显存至少 48 GB、2 张卡，预计 12 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "QLoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-003",
+    "query": "请安排 llm fine tuning，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 80 GB、1 张卡，预计 18 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 80,
+      "minimumGpuCount": 1,
+      "estimatedHours": 18,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-004",
+    "query": "请安排 llm inference，TensorFlow 环境，显存至少 16 GB、1 张卡，预计 4 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 4,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-005",
+    "query": "请安排 cv training，PyTorch 环境，显存至少 24 GB、1 张卡，预计 6 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "CV_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-006",
+    "query": "请安排 nlp training，JAX 环境，显存至少 40 GB、1 张卡，预计 10 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "JAX",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 0,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-007",
+    "query": "请安排 distributed training，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 24 GB、4 张卡，预计 20 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 20,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-008",
+    "query": "请安排 data preprocessing，None 环境，预计 3 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-009",
+    "query": "请安排 cpu intensive，None 环境，需要 32 个 CPU 核心，预计 9 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "CPU_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 9,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-010",
+    "query": "请安排 ram intensive，None 环境，希望内存 256 GB，预计 5 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "RAM_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 5,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-011",
+    "query": "请安排 docker gpu，PyTorch 环境，显存至少 24 GB、1 张卡，预计 3 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "DOCKER_GPU",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-012",
+    "query": "请安排 cuda workload，CUDA 环境，显存至少 16 GB、1 张卡，预计 2 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "CUDA_WORKLOAD",
+      "framework": "CUDA",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-013",
+    "query": "请安排 llm inference，PyTorch 环境，显存至少 8 GB、1 张卡，预计 2 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 8,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 1,
+      "R-4090": 1,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-014",
+    "query": "请安排 nlp training，TensorFlow 环境，显存至少 12 GB、1 张卡，预计 7 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 12,
+      "minimumGpuCount": 1,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-015",
+    "query": "请安排 data preprocessing，None 环境，预计 2 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 2,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-016",
+    "query": "请安排 distributed training，PyTorch 环境，采用 LoRA，显存至少 48 GB、2 张卡，预计 16 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 16,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-017",
+    "query": "我计划 llm fine tuning，PyTorch 环境，采用 LoRA，显存至少 24 GB、1 张卡，预计 8 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-018",
+    "query": "我计划 llm fine tuning，PyTorch 环境，采用 QLoRA，显存至少 48 GB、2 张卡，预计 12 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "QLoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-019",
+    "query": "我计划 llm fine tuning，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 80 GB、1 张卡，预计 18 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 80,
+      "minimumGpuCount": 1,
+      "estimatedHours": 18,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-020",
+    "query": "我计划 llm inference，TensorFlow 环境，显存至少 16 GB、1 张卡，预计 4 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 4,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-021",
+    "query": "我计划 cv training，PyTorch 环境，显存至少 24 GB、1 张卡，预计 6 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "CV_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-022",
+    "query": "我计划 nlp training，JAX 环境，显存至少 40 GB、1 张卡，预计 10 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "JAX",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 0,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-023",
+    "query": "我计划 distributed training，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 24 GB、4 张卡，预计 20 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 20,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-024",
+    "query": "我计划 data preprocessing，None 环境，预计 3 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-025",
+    "query": "我计划 cpu intensive，None 环境，需要 32 个 CPU 核心，预计 9 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "CPU_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 9,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-026",
+    "query": "我计划 ram intensive，None 环境，希望内存 256 GB，预计 5 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "RAM_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 5,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-027",
+    "query": "我计划 docker gpu，PyTorch 环境，显存至少 24 GB、1 张卡，预计 3 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "DOCKER_GPU",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-028",
+    "query": "我计划 cuda workload，CUDA 环境，显存至少 16 GB、1 张卡，预计 2 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "CUDA_WORKLOAD",
+      "framework": "CUDA",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-029",
+    "query": "我计划 llm inference，PyTorch 环境，显存至少 8 GB、1 张卡，预计 2 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 8,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 1,
+      "R-4090": 1,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-030",
+    "query": "我计划 nlp training，TensorFlow 环境，显存至少 12 GB、1 张卡，预计 7 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 12,
+      "minimumGpuCount": 1,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-031",
+    "query": "我计划 data preprocessing，None 环境，预计 2 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 2,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-032",
+    "query": "我计划 distributed training，PyTorch 环境，采用 LoRA，显存至少 48 GB、2 张卡，预计 16 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 16,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-033",
+    "query": "能否帮忙预留 llm fine tuning，PyTorch 环境，采用 LoRA，显存至少 24 GB、1 张卡，预计 8 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-034",
+    "query": "能否帮忙预留 llm fine tuning，PyTorch 环境，采用 QLoRA，显存至少 48 GB、2 张卡，预计 12 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "QLoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-035",
+    "query": "能否帮忙预留 llm fine tuning，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 80 GB、1 张卡，预计 18 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 80,
+      "minimumGpuCount": 1,
+      "estimatedHours": 18,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-036",
+    "query": "能否帮忙预留 llm inference，TensorFlow 环境，显存至少 16 GB、1 张卡，预计 4 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 4,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-037",
+    "query": "能否帮忙预留 cv training，PyTorch 环境，显存至少 24 GB、1 张卡，预计 6 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "CV_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-038",
+    "query": "能否帮忙预留 nlp training，JAX 环境，显存至少 40 GB、1 张卡，预计 10 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "JAX",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 0,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-039",
+    "query": "能否帮忙预留 distributed training，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 24 GB、4 张卡，预计 20 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 20,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-040",
+    "query": "能否帮忙预留 data preprocessing，None 环境，预计 3 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-041",
+    "query": "能否帮忙预留 cpu intensive，None 环境，需要 32 个 CPU 核心，预计 9 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "CPU_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 9,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-042",
+    "query": "能否帮忙预留 ram intensive，None 环境，希望内存 256 GB，预计 5 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "RAM_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 5,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-043",
+    "query": "能否帮忙预留 docker gpu，PyTorch 环境，显存至少 24 GB、1 张卡，预计 3 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "DOCKER_GPU",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-044",
+    "query": "能否帮忙预留 cuda workload，CUDA 环境，显存至少 16 GB、1 张卡，预计 2 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "CUDA_WORKLOAD",
+      "framework": "CUDA",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-045",
+    "query": "能否帮忙预留 llm inference，PyTorch 环境，显存至少 8 GB、1 张卡，预计 2 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 8,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 1,
+      "R-4090": 1,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-046",
+    "query": "能否帮忙预留 nlp training，TensorFlow 环境，显存至少 12 GB、1 张卡，预计 7 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 12,
+      "minimumGpuCount": 1,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-047",
+    "query": "能否帮忙预留 data preprocessing，None 环境，预计 2 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 2,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-048",
+    "query": "能否帮忙预留 distributed training，PyTorch 环境，采用 LoRA，显存至少 48 GB、2 张卡，预计 16 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 16,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-049",
+    "query": "下周要做 llm fine tuning，PyTorch 环境，采用 LoRA，显存至少 24 GB、1 张卡，预计 8 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-050",
+    "query": "下周要做 llm fine tuning，PyTorch 环境，采用 QLoRA，显存至少 48 GB、2 张卡，预计 12 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "QLoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-051",
+    "query": "下周要做 llm fine tuning，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 80 GB、1 张卡，预计 18 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 80,
+      "minimumGpuCount": 1,
+      "estimatedHours": 18,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-052",
+    "query": "下周要做 llm inference，TensorFlow 环境，显存至少 16 GB、1 张卡，预计 4 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 4,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-053",
+    "query": "下周要做 cv training，PyTorch 环境，显存至少 24 GB、1 张卡，预计 6 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "CV_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-054",
+    "query": "下周要做 nlp training，JAX 环境，显存至少 40 GB、1 张卡，预计 10 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "JAX",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 0,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-055",
+    "query": "下周要做 distributed training，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 24 GB、4 张卡，预计 20 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 20,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-056",
+    "query": "下周要做 data preprocessing，None 环境，预计 3 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-057",
+    "query": "下周要做 cpu intensive，None 环境，需要 32 个 CPU 核心，预计 9 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "CPU_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 9,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-058",
+    "query": "下周要做 ram intensive，None 环境，希望内存 256 GB，预计 5 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "RAM_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 5,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-059",
+    "query": "下周要做 docker gpu，PyTorch 环境，显存至少 24 GB、1 张卡，预计 3 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "DOCKER_GPU",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-060",
+    "query": "下周要做 cuda workload，CUDA 环境，显存至少 16 GB、1 张卡，预计 2 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "CUDA_WORKLOAD",
+      "framework": "CUDA",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-061",
+    "query": "下周要做 llm inference，PyTorch 环境，显存至少 8 GB、1 张卡，预计 2 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 8,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 1,
+      "R-4090": 1,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-062",
+    "query": "下周要做 nlp training，TensorFlow 环境，显存至少 12 GB、1 张卡，预计 7 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 12,
+      "minimumGpuCount": 1,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-063",
+    "query": "下周要做 data preprocessing，None 环境，预计 2 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 2,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-064",
+    "query": "下周要做 distributed training，PyTorch 环境，采用 LoRA，显存至少 48 GB、2 张卡，预计 16 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 16,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-065",
+    "query": "实验室需要 llm fine tuning，PyTorch 环境，采用 LoRA，显存至少 24 GB、1 张卡，预计 8 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-066",
+    "query": "实验室需要 llm fine tuning，PyTorch 环境，采用 QLoRA，显存至少 48 GB、2 张卡，预计 12 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "QLoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-067",
+    "query": "实验室需要 llm fine tuning，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 80 GB、1 张卡，预计 18 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 80,
+      "minimumGpuCount": 1,
+      "estimatedHours": 18,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-068",
+    "query": "实验室需要 llm inference，TensorFlow 环境，显存至少 16 GB、1 张卡，预计 4 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 4,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-069",
+    "query": "实验室需要 cv training，PyTorch 环境，显存至少 24 GB、1 张卡，预计 6 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "CV_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-070",
+    "query": "实验室需要 nlp training，JAX 环境，显存至少 40 GB、1 张卡，预计 10 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "JAX",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 0,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-071",
+    "query": "实验室需要 distributed training，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 24 GB、4 张卡，预计 20 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 20,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-072",
+    "query": "实验室需要 data preprocessing，None 环境，预计 3 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-073",
+    "query": "实验室需要 cpu intensive，None 环境，需要 32 个 CPU 核心，预计 9 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "CPU_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 9,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-074",
+    "query": "实验室需要 ram intensive，None 环境，希望内存 256 GB，预计 5 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "RAM_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 5,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-075",
+    "query": "实验室需要 docker gpu，PyTorch 环境，显存至少 24 GB、1 张卡，预计 3 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "DOCKER_GPU",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-076",
+    "query": "实验室需要 cuda workload，CUDA 环境，显存至少 16 GB、1 张卡，预计 2 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "CUDA_WORKLOAD",
+      "framework": "CUDA",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-077",
+    "query": "实验室需要 llm inference，PyTorch 环境，显存至少 8 GB、1 张卡，预计 2 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 8,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 1,
+      "R-4090": 1,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-078",
+    "query": "实验室需要 nlp training，TensorFlow 环境，显存至少 12 GB、1 张卡，预计 7 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 12,
+      "minimumGpuCount": 1,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-079",
+    "query": "实验室需要 data preprocessing，None 环境，预计 2 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 2,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-080",
+    "query": "实验室需要 distributed training，PyTorch 环境，采用 LoRA，显存至少 48 GB、2 张卡，预计 16 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 16,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-081",
+    "query": "临时想跑 llm fine tuning，PyTorch 环境，采用 LoRA，显存至少 24 GB、1 张卡，预计 8 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-082",
+    "query": "临时想跑 llm fine tuning，PyTorch 环境，采用 QLoRA，显存至少 48 GB、2 张卡，预计 12 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "QLoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-083",
+    "query": "临时想跑 llm fine tuning，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 80 GB、1 张卡，预计 18 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 80,
+      "minimumGpuCount": 1,
+      "estimatedHours": 18,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-084",
+    "query": "临时想跑 llm inference，TensorFlow 环境，显存至少 16 GB、1 张卡，预计 4 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 4,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-085",
+    "query": "临时想跑 cv training，PyTorch 环境，显存至少 24 GB、1 张卡，预计 6 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "CV_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-086",
+    "query": "临时想跑 nlp training，JAX 环境，显存至少 40 GB、1 张卡，预计 10 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "JAX",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 0,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-087",
+    "query": "临时想跑 distributed training，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 24 GB、4 张卡，预计 20 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 20,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-088",
+    "query": "临时想跑 data preprocessing，None 环境，预计 3 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-089",
+    "query": "临时想跑 cpu intensive，None 环境，需要 32 个 CPU 核心，预计 9 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "CPU_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 9,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-090",
+    "query": "临时想跑 ram intensive，None 环境，希望内存 256 GB，预计 5 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "RAM_INTENSIVE",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 5,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-091",
+    "query": "临时想跑 docker gpu，PyTorch 环境，显存至少 24 GB、1 张卡，预计 3 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "DOCKER_GPU",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-092",
+    "query": "临时想跑 cuda workload，CUDA 环境，显存至少 16 GB、1 张卡，预计 2 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "CUDA_WORKLOAD",
+      "framework": "CUDA",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-093",
+    "query": "临时想跑 llm inference，PyTorch 环境，显存至少 8 GB、1 张卡，预计 2 小时，优先满足硬性条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "PyTorch",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 8,
+      "minimumGpuCount": 1,
+      "estimatedHours": 2,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 1,
+      "R-4090": 1,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": []
+  },
+  {
+    "id": "REC-V2-094",
+    "query": "临时想跑 nlp training，TensorFlow 环境，显存至少 12 GB、1 张卡，预计 7 小时，不确定是否要 GPU。",
+    "structuredRequirement": {
+      "taskType": "NLP_TRAINING",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 12,
+      "minimumGpuCount": 1,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  },
+  {
+    "id": "REC-V2-095",
+    "query": "临时想跑 data preprocessing，None 环境，预计 2 小时，请同时考虑等待时间。",
+    "structuredRequirement": {
+      "taskType": "DATA_PREPROCESSING",
+      "framework": "None",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 2,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 2,
+      "R-4090": 2,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 2,
+      "R-CPU": 3,
+      "R-CPU-HM": 3
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8",
+      "R-L40S",
+      "R-CPU",
+      "R-CPU-HM"
+    ]
+  },
+  {
+    "id": "REC-V2-096",
+    "query": "临时想跑 distributed training，PyTorch 环境，采用 LoRA，显存至少 48 GB、2 张卡，预计 16 小时，中英文混合描述。",
+    "structuredRequirement": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 16,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-097",
+    "query": "帮我评估 llm fine tuning，PyTorch 环境，采用 LoRA，显存至少 24 GB、1 张卡，预计 8 小时，资源要求如下。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "LoRA",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 3,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 1,
+      "R-H100X8": 1,
+      "R-L40S": 3,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-3090",
+      "R-4090",
+      "R-L40S"
+    ]
+  },
+  {
+    "id": "REC-V2-098",
+    "query": "帮我评估 llm fine tuning，PyTorch 环境，采用 QLoRA，显存至少 48 GB、2 张卡，预计 12 小时，只知道这些条件。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "QLoRA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 0,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-099",
+    "query": "帮我评估 llm fine tuning，PyTorch 环境，采用 FULL_FINE_TUNING，显存至少 80 GB、1 张卡，预计 18 小时，请给出合适机器。",
+    "structuredRequirement": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PyTorch",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 80,
+      "minimumGpuCount": 1,
+      "estimatedHours": 18,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 0,
+      "R-A100": 2,
+      "R-A800X4": 2,
+      "R-H100X8": 2,
+      "R-L40S": 0,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-A100",
+      "R-A800X4",
+      "R-H100X8"
+    ]
+  },
+  {
+    "id": "REC-V2-100",
+    "query": "帮我评估 llm inference，TensorFlow 环境，显存至少 16 GB、1 张卡，预计 4 小时，时间比较紧。",
+    "structuredRequirement": {
+      "taskType": "LLM_INFERENCE",
+      "framework": "TensorFlow",
+      "trainingMethod": null,
+      "requiredGpuMemoryGb": 16,
+      "minimumGpuCount": 1,
+      "estimatedHours": 4,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    },
+    "resourceRelevance": {
+      "R-3090": 0,
+      "R-4090": 3,
+      "R-A100": 1,
+      "R-A800X4": 0,
+      "R-H100X8": 0,
+      "R-L40S": 1,
+      "R-CPU": 0,
+      "R-CPU-HM": 0
+    },
+    "relevantResourceIds": [
+      "R-4090"
+    ]
+  }
+]

@@ -1,0 +1,2 @@
+# RTX 4090 Workstation Guide
+The RTX 4090 has 24 GB GPU memory and is suitable for computer-vision training, inference, and smaller fine-tuning jobs. Prefer it over an H100 when the task comfortably fits in 24 GB. Confirm that the installed NVIDIA driver supports the selected CUDA runtime. Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.

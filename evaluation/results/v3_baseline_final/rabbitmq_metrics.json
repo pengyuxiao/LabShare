@@ -1,0 +1,4 @@
+{
+  "status": "NOT_RUN",
+  "reason": "No isolated TEST event consumer or AMQP client dependency is present; publishing alone cannot prove duplicate/retry/DLQ/outbox semantics."
+}

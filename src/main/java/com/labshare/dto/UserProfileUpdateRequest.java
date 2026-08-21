@@ -1,0 +1,1 @@
+package com.labshare.dto;import jakarta.validation.constraints.Size;public record UserProfileUpdateRequest(@Size(max=100) String researchDirection,@Size(max=64) String preferredGpu,@Size(max=500) String taskTags){}

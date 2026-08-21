@@ -1,0 +1,1 @@
+package com.labshare.rag;import java.util.List;public interface ChunkStore {void replaceDocument(long documentId,Long resourceId,String fileName,List<TextChunk> chunks,List<float[]> embeddings);List<RetrievedChunk> vectorSearch(float[] query,Long resourceId,int limit);}

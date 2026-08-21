@@ -1,0 +1,1 @@
+package com.labshare.ai; import java.util.List; public record RequirementParseResult(ResearchRequirement requirement,List<String> explanation,String provider,boolean fallbackUsed,String fallbackReason) {}

@@ -1,0 +1,1 @@
+{"unit":{"command":"mvn clean test","tests":29,"failures":0,"errors":0,"status":"PASS"},"package":{"command":"mvn clean package","tests":29,"failures":0,"errors":0,"status":"PASS"},"integration":{"command":"mvn verify -Pintegration","tests":30,"failures":0,"errors":0,"status":"PASS","containerTest":"PASS"},"reservationExtended":{"tests":2,"failures":0,"errors":0,"status":"PASS"}}

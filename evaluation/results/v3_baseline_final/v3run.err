@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "D:\LabShare\evaluation\scripts\run_ai_evaluation.py", line 67, in <module>
+    docs=[s['fileName'] for s in data['sources']] if data else []; rank=next((i+1 for i,d in enumerate(docs) if d==item['relevantDocument']),None);answerable.append(rank)
+                                                                        ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\LabShare\evaluation\scripts\run_ai_evaluation.py", line 67, in <genexpr>
+    docs=[s['fileName'] for s in data['sources']] if data else []; rank=next((i+1 for i,d in enumerate(docs) if d==item['relevantDocument']),None);answerable.append(rank)
+                                                                                                                   ~~~~^^^^^^^^^^^^^^^^^^^^
+KeyError: 'relevantDocument'

@@ -1,0 +1,3086 @@
+[
+  {
+    "id": "RAG-V3-001",
+    "latencyMs": 12371.0,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check the following and why:\n\n1. **NVIDIA driver capability** using `nvidia-smi`:  \n   — Because CUDA compatibility depends on the host NVIDIA driver, and installing a newer CUDA toolkit does *not* upgrade the kernel driver. The driver must support the selected CUDA runtime.\n\n2. **PyTorch CUDA availability and versions** in Python:  \n   — Run `torch.cuda.is_available()` and print `torch.__version__` and `torch.version.cuda` to verify the PyTorch build matches the supported CUDA runtime (a mismatch commonly causes `is_available()` to return `False`).\n\n3. **Use of laboratory module or container image**:  \n   — Application users should prefer these over host-level driver/toolkit modifications, as host changes require administrator review and risk incompatibility.\n\n4. **Match between installed PyTorch build and the system’s CUDA runtime**:  \n   — An isolated Python environment with a PyTorch wheel built for the *correct* CUDA version is required; mismatched builds cause CUDA to appear unavailable even when `nvidia-smi` shows GPUs.\n\nDo *not* install or upgrade drivers or toolkits locally—these are host-level changes requiring admin review.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.5346
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.5108
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.4616
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.4154
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.4084
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-002",
+    "latencyMs": 5922.29,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check the NVIDIA driver capability with `nvidia-smi` and confirm that the installed driver supports the selected CUDA runtime. Also verify the framework runtime information from Python (e.g., via `torch.cuda.is_available()` and version checks). This is necessary because installing a newer CUDA toolkit does not upgrade the kernel driver, and a driver/runtime mismatch commonly causes GPU unavailability or unsupported kernel errors. Application users should prefer laboratory modules or container images instead of modifying the host driver, and host-level installation requires administrator review.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.5987
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.4598
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.4517
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3958
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3854
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-003",
+    "latencyMs": 16175.23,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check the following and why:\n\n- **Identify failure phase**: Determine whether OOM occurs during model loading, forward pass, backward pass, or optimizer update — because mitigation strategies differ (e.g., model loading OOM may require quantization or offloading; backward pass OOM benefits from gradient checkpointing or reduced micro-batch size).\n\n- **Reduce micro-batch size** and **enable gradient accumulation**: To lower peak memory usage per step while preserving effective batch size.\n\n- **Enable mixed precision** (where numerically safe): Reduces memory footprint of activations and gradients (e.g., FP16 vs FP32) and accelerates computation.\n\n- **Enable gradient checkpointing**: Trades compute for memory by recomputing intermediate activations instead of storing them.\n\n- **Use parameter-efficient methods (e.g., QLoRA)**: Lowers memory overhead during fine-tuning by freezing base weights and training only low-rank adapters.\n\n- **Inspect tensor lifetimes and avoid retaining computation graphs**: Unintended `torch.no_grad()` omissions or `.retain_grad()` calls can extend graph lifetime and cause memory bloat.\n\n- **Clear references to unused tensors**: Prevents dangling references that block garbage collection and memory reuse.\n\n- **Review PyTorch’s GPU memory allocator settings**: Fragmentation can cause OOM despite sufficient total reserved memory; allocator behavior depends on the installed PyTorch version.\n\n- **Record allocated vs. reserved memory**: Helps distinguish true memory exhaustion from fragmentation or leaks (e.g., high reserved but low allocated suggests fragmentation).\n\n- **Confirm GPU visibility and distributed setup consistency**: Mismatched rank/world size or CUDA/NCCL version skew can cause silent hangs or abnormal memory growth in multi-GPU jobs.\n\n- **Verify reservation matches observed usage**: If `nvidia-smi` shows high memory use inconsistent with your job’s expected footprint, contact the administrator — do not kill unrelated processes.\n\n- **Ensure correct hardware selection**: E.g., prefer RTX 4090 (24 GB) for smaller jobs; use A100 (80 GB) only when required — mismatched hardware choice can lead to avoidable OOM.",
+        "sources": [
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.4365
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.4276
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3882
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.385
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3821
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-004",
+    "latencyMs": 21002.08,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check that every process sees the intended GPU set and that rank, world size, and local rank are consistent. Also check for matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials, and use only the cluster's documented network configuration—do not invent interface names.",
+        "sources": [
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.5131
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3753
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3492
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3481
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3416
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-005",
+    "latencyMs": 2198.53,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check that every process sees the intended GPU set and that rank, world size, and local rank are consistent. Verify matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics using the cluster's documented network configuration—do not invent interface names.",
+        "sources": [
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.5711
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3855
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3802
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3564
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3513
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-006",
+    "latencyMs": 6493.39,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following and why:\n\n- **GPU count, CPU cores, memory, wall time, partition, and output path** in the job script — to ensure realistic resource requests that allow the Slurm scheduler to place the job efficiently.  \n- **Pending reason** (via `squeue`) — to diagnose whether the job is waiting due to unavailable resources or policy limits.  \n- **Completed-job accounting** (via `sacct`) — to review resource usage, runtime, and exit status for debugging and optimization.  \n- **Assigned reservation** (if using reserved resources) — to confirm alignment with your task’s requirements (e.g., GPU count, GPU memory, software environment).  \n- **CUDA module and project virtual environment** — to ensure compatibility and correctness for A100-based large-model training.  \n- **GPU visibility, rank, world size, and local rank consistency** across processes — to prevent distributed training failures.  \n- **Matching CUDA, NCCL, and framework versions across nodes** — to avoid communication timeouts or hangs caused by version mismatches.  \n- **NCCL diagnostics and documented network configuration** — to identify rendezvous or interface issues without relying on undocumented or invented interfaces.  \n\nAll checks support reliable, reproducible, and policy-compliant Slurm job execution.",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4408
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3871
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.3258
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3181
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3155
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-007",
+    "latencyMs": 3040.81,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check the pending reason using `squeue` to inspect job state, as it explains unavailable resources or policy limits. Ensure your job script specifies realistic limits for GPU count, CPU cores, memory, wall time, partition, and output path—this helps the scheduler place the job efficiently. Also verify that your resource requests align with available partitions (e.g., A100 nodes for large-model training) and active reservations, since pending may result from mismatched or unmet requirements (e.g., insufficient GPU memory, incorrect partition, or expired/unconfirmed reservation).",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4796
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3479
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3424
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.3391
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3085
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-008",
+    "latencyMs": 7197.9,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:\n\n- **GPU count, CPU cores, memory, wall time, partition, and output path** in the job script — to ensure realistic resource requests that allow the Slurm scheduler to place the job efficiently.  \n- **Pending reason** (via `squeue`) — to diagnose why a job is not starting (e.g., unavailable resources or policy limits).  \n- **Completed-job accounting** (via `sacct`) — to review actual resource usage and refine future sizing.  \n- **Assigned reservation details**, including task type, expected duration, GPU memory, GPU count, and software environment — because reservations enforce precise allocation and must match job requirements.  \n- **GPU hardware characteristics**: e.g., use RTX 4090 (24 GB) for computer-vision or smaller fine-tuning jobs that fit comfortably within 24 GB; reserve A100 (80 GB) only for large-model training needing >24 GB GPU memory.  \n- **CUDA module and NVIDIA driver compatibility** — to avoid runtime failures; use the documented CUDA module and confirm driver support for the selected runtime.  \n- **Storage location**: datasets on shared storage, temporary checkpoints in the assigned workspace — to prevent system disk overuse and ensure reliability.  \n\nWhy? To avoid scheduling delays, wasted capacity, job failures, or interference with others — while adhering to policies on minimal safe resource use, reservation discipline, and secure, reproducible execution.",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4491
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.381
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3544
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3321
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3307
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-009",
+    "latencyMs": 9785.73,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following and why:\n\n1. **NVIDIA driver capability** using `nvidia-smi`:  \n   — To confirm the host driver is installed and compatible with your selected CUDA runtime; driver version dictates supported CUDA versions, and installing a newer toolkit does *not* upgrade the kernel driver.\n\n2. **Assigned GPU reservation and node type (e.g., A100 vs. RTX 4090)**:  \n   — To ensure resource alignment: A100 (80 GB) is for large-model training; RTX 4090 (24 GB) suffices for CV tasks or smaller fine-tuning—*only if the task fits comfortably in 24 GB*. Using an H100 unnecessarily may waste resources.\n\n3. **CUDA module or container image selection**:  \n   — Prefer the laboratory-provided module or approved CUDA base image (not host-level toolkit installation), as application users should not modify the host driver—requires administrator review.\n\n4. **GPU visibility and distributed setup consistency**:  \n   — Confirm every process sees only its assigned GPUs, and that `rank`, `world size`, and `local rank` are consistent across processes. Mismatches cause hangs or failures.\n\n5. **CUDA, NCCL, and framework version matching across nodes**:  \n   — Critical for multi-GPU/multi-node jobs; version mismatches cause timeouts, rendezvous failures, or silent hangs. Timeouts often indicate a failed rank, blocked network interface, or inconsistent NCCL configuration.\n\n6. **Mounts and storage placement**:  \n   — Mount project and dataset directories *explicitly* (e.g., from shared storage); place temporary checkpoints in the assigned workspace—not system disk—to avoid I/O bottlenecks and policy violations.\n\n7. **Image reproducibility**:  \n   — Pin Docker image tags or digests to ensure consistent environments across runs and collaborators.\n\nAll checks uphold safety, reproducibility, and cluster policy—containers share the host kernel and *do not replace* reservation controls.",
+        "sources": [
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.4679
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.4578
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4171
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.4075
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3736
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-010",
+    "latencyMs": 6386.76,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check and pin Docker image tags or digests for reproducibility — as stated in the context: *“Pin image tags or digests for reproducibility.”* This ensures consistent, verifiable, and repeatable runtime environments across different executions and collaborators, preventing unexpected behavior from mutable tags (e.g., `latest`) that may silently pull updated or incompatible layers.\n\nAdditionally, confirm CUDA compatibility by checking:\n- The host NVIDIA driver capability using `nvidia-smi` (per context: *“Check driver capability with `nvidia-smi`”*),\n- That the selected CUDA runtime (via the approved base image) is supported by the installed driver (*“Confirm that the installed NVIDIA driver supports the selected CUDA runtime”*),\n- And that the framework (e.g., PyTorch) build matches the pinned CUDA runtime (*“Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime”*).\n\nWhy? Because Docker containers share the host kernel and do not replace reservation or compatibility controls; mismatches cause failures like `torch.cuda.is_available()` returning `False` or “unsupported kernel” errors — and installing newer toolkits does not upgrade the host driver (*“Installing a newer toolkit does not upgrade the kernel driver”*).",
+        "sources": [
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.4464
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.4224
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.3905
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3613
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3292
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-011",
+    "latencyMs": 27546.11,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following GPU reservation fields and why:\n\n- **Task type**: To ensure the correct hardware (e.g., A100 for large-model training, RTX 4090 for computer-vision or smaller fine-tuning) and software environment are selected.  \n- **Expected duration (wall time)**: To request realistic limits so the scheduler can place the job efficiently and avoid unnecessary queuing; also enables timely release of capacity upon completion or expiration.  \n- **GPU memory**: To match the task’s requirements (e.g., 80 GB on A100 vs. 24 GB on RTX 4090) and avoid over-reservation—prefer the smallest resource that safely satisfies the task.  \n- **GPU count**: To align with actual parallelization needs and prevent blocking capacity unnecessarily; must match what is assigned and requested in the job script.  \n- **Software environment**: To verify use of the documented CUDA module (on A100), approved CUDA base image (in containers), and activated project virtual environment—ensuring compatibility and reproducibility.  \n\nAlso confirm the reservation is assigned, the NVIDIA driver supports the selected CUDA runtime, and datasets/checkpoints are stored appropriately (shared storage for datasets, assigned workspace for checkpoints)—as misconfiguration here can cause failures or policy violations.",
+        "sources": [
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.5316
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4806
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4307
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.4093
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3918
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-012",
+    "latencyMs": 3375.31,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the reservation’s expiration time and whether it has expired, because expired reservations release capacity and may trigger a ten-minute offer to waiting users—who must confirm before it expires. Additionally, verify your reservation details (e.g., via `squeue` or scheduler interfaces) to ensure alignment with your job’s expected duration and resource needs, as reservations must specify expected duration and are subject to automatic release upon expiration. This ensures fair access and prevents unintended capacity loss or scheduling conflicts.",
+        "sources": [
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.4189
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.2716
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2678
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2669
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.228
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-013",
+    "latencyMs": 14091.14,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the reservation status and job scheduling state using `squeue` to inspect whether your job is pending or running, and `sacct` for accounting details on completed or failed jobs. Also verify that your reservation has expired or been cancelled—since finished and expired reservations release capacity, and waiting users may receive a ten-minute offer that requires confirmation. Early release depends on proper cancellation of unused reservations and ensuring no active allocation blocks the resource. Do not cancel jobs belonging to other accounts, and confirm all processes have released GPUs consistent with your reservation.",
+        "sources": [
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2612
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.2467
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2441
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.218
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.201
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-014",
+    "latencyMs": 18973.9,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:\n\n- **`nvidia-smi`**: To inspect real-time GPU occupancy (e.g., which GPUs are in use, memory usage, active processes), *but only for inspection* — never terminate another user’s process. This helps verify whether your allocated GPU(s) are free or occupied as expected.\n\n- **Your job reservation and allocation**: Confirm the assigned reservation matches your request (GPU count, memory, partition) and that you’re using only the GPUs allocated to you — accessing GPUs outside your allocation violates policy.\n\n- **`squeue`**: To inspect your job’s state and pending reasons; a pending job may indicate unavailable resources (e.g., all suitable GPUs occupied) or policy limits (e.g., exceeding allowed GPU count or wall time).\n\n- **Reservation status and expiration**: Ensure your reservation is active and not expired — finished or expired reservations release capacity, and others may be offered your freed resources.\n\nWhy? Because GPU access is governed by strict reservation, scheduling, and fair-use policies. Occupancy isn’t just about raw availability — it’s about correct allocation, driver/runtime compatibility, and adherence to lab-wide resource governance. Using `nvidia-smi` without cross-checking reservations or scheduler state may mislead you into thinking a GPU is free when it’s reserved or incompatible with your environment.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.4292
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4246
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4215
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.4135
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.395
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-015",
+    "latencyMs": 6867.59,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:  \n- **Task type and expected duration** — to align with appropriate reservation and partition selection.  \n- **GPU memory requirement** — to choose between RTX 4090 (24 GB, for CV training, inference, smaller fine-tuning) or A100 (80 GB, for large-model training).  \n- **GPU count, CPU cores, and memory** — to request realistic, minimal resources that safely satisfy the task and enable efficient scheduler placement.  \n- **Software environment** — including correct CUDA module (documented for the node) and project virtual environment (must be activated before starting).  \n- **NVIDIA driver compatibility** — confirm it supports your selected CUDA runtime.  \n- **Assigned reservation** — verify it matches your job’s needs; use `squeue` to inspect job state and `sacct` for accounting.  \n- **Output path and wall time** — specify explicitly in the job script; avoid over-requesting wall time to prevent scheduling delays.  \n\nWhy? Because using the smallest safe resource ensures fair access, avoids unnecessary queuing, complies with policy (e.g., canceling unused reservations), and prevents interference (e.g., misusing `nvidia-smi`, accessing GPUs outside allocation). Also, datasets must reside on shared storage and checkpoints in the assigned workspace—not system disk—to maintain system stability and data integrity.",
+        "sources": [
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2805
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.2696
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2575
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2343
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.2245
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-016",
+    "latencyMs": 10744.87,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "To avoid GPU waste, you should check the following and why:\n\n- **Resource reservation alignment**: Ensure reservations describe the exact task type, expected duration, GPU memory, GPU count, and software environment—and use the *smallest resource that safely satisfies the task*. Why: Oversized reservations block capacity for others and underutilize hardware; smaller, precise allocations improve cluster efficiency and fairness.\n\n- **GPU selection appropriateness**: Prefer RTX 4090 (24 GB) over H100 when the task fits comfortably in 24 GB. Why: H100 is over-provisioned (and likely oversubscribed) for small-to-medium jobs—using it wastes high-end resources and delays access for large-model users.\n\n- **Job script limits**: Specify realistic GPU count, CPU cores, memory, wall time, partition, and output path. Why: Accurate limits allow the scheduler to place jobs efficiently; inflated requests cause longer queue times and idle GPU time due to poor packing.\n\n- **Memory fragmentation and allocator settings**: For fragmented memory, review PyTorch’s GPU memory allocator settings (e.g., `PYTORCH_CUDA_ALLOC_CONF`). Why: Poor allocation can lead to OOM errors despite sufficient total memory, forcing retries or oversized reservations.\n\n- **Tensor lifetimes and computation graphs**: Inspect tensor lifetimes and avoid retaining computation graphs unnecessarily. Why: Retained graphs prevent memory release during training, causing premature OOM and wasted GPU time.\n\n- **Efficiency techniques**: Reduce micro-batch size, use gradient accumulation, mixed precision, gradient checkpointing, or QLoRA where applicable. Why: These reduce memory pressure and increase effective throughput per GPU—preventing underutilization or forced job failure/restart.\n\n- **Reservation lifecycle discipline**: Cancel unused reservations promptly; confirm ten-minute offers before expiry; never access GPUs outside your allocation. Why: Idle reservations hold capacity; unauthorized access risks interference and policy violation, undermining fair-share scheduling.\n\n- **Environment setup**: Verify assigned reservation, load documented CUDA module, activate project virtual environment, store datasets on shared storage, and write checkpoints to assigned workspace—not system disk. Why: Misconfigured environments cause job failures, retries, and GPU idleness; improper I/O location creates bottlenecks and fails jobs silently.",
+        "sources": [
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.4215
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.4163
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.4113
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.408
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4075
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-017",
+    "latencyMs": 5525.39,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:  \n1. **The assigned reservation** — to ensure it matches your task’s requirements (GPU memory, count, duration, software environment) and complies with the policy of using the smallest safe resource.  \n2. **The documented CUDA module** — because CUDA compatibility depends on alignment between the NVIDIA driver, runtime, toolkit, and framework; using the lab-provided module avoids unsupported configurations.  \n3. **Activation of the project virtual environment** — to guarantee correct framework versions and dependencies are loaded for reproducible large-model training.  \n4. **GPU status via `nvidia-smi`** — only for inspection (not process termination), to verify GPU availability, memory usage, and driver health — but note that `nvidia-smi` reflects driver capability, not full CUDA stack compatibility.  \n\nWhy? The A100 node is intended for large-model training (80 GB GPU memory), so misalignment in reservation, CUDA setup, or environment risks job failure, resource contention, or non-reproducible results — and violates allocation policies.",
+        "sources": [
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4957
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3997
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3859
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.3855
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3692
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-018",
+    "latencyMs": 5501.16,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:  \n1. **GPU memory requirement** — Confirm your task fits within the RTX 4090’s 24 GB memory, as it is suitable for computer-vision training, inference, and smaller fine-tuning jobs—but not large-model training (for which A100 is intended).  \n2. **NVIDIA driver and CUDA compatibility** — Use `nvidia-smi` to verify the installed driver supports your selected CUDA runtime; mismatched versions can cause failures. Prefer lab-provided modules or container images instead of host-level toolkit changes.  \n3. **Data and checkpoint locations** — Store datasets on shared storage and temporary checkpoints in your assigned workspace (not the system disk) to avoid I/O bottlenecks and policy violations.  \n4. **Reservation alignment** — Ensure your reservation specifies correct GPU count, memory, software environment, and duration, and that you’re using the smallest resource that safely satisfies the task.  \n\nWhy? To ensure compatibility, avoid resource contention, comply with scheduling and storage policies, and prevent job failure or unfair resource use.",
+        "sources": [
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.4612
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3826
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3778
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.3656
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3504
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-019",
+    "latencyMs": 7192.55,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following and why:\n\n- **CUDA compatibility**: Check driver capability with `nvidia-smi` and framework runtime information from Python, because CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build — a mismatch commonly causes GPU unavailability or unsupported kernels.\n\n- **Python environment isolation**: Create an isolated Python environment and install the PyTorch build matching the supported CUDA runtime, because host-level installations risk incompatibility; validation via `torch.cuda.is_available()` and version printing ensures correct linkage.\n\n- **Environment reproducibility**: Reproduce environments using a pinned requirements or lock file, to prevent silent version drift and ensure consistent behavior across runs and collaborators.\n\n- **Module and reservation alignment**: Verify the assigned reservation and select the documented CUDA module (especially on A100 nodes), because the A100 node is intended for large-model training and requires correct module activation and project virtual environment setup.\n\n- **GPU visibility and distributed configuration**: Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent; also check matching CUDA, NCCL, and framework versions across nodes — because timeouts or failures often stem from inconsistent rendezvous, blocked interfaces, or version mismatches.\n\n- **SSH and scheduler usage**: Use a personal SSH key with passphrase and an SSH config alias for approved usernames/ports; submit long-running work via the scheduler — to comply with security and resource management policies, avoiding interactive terminal dependency and credential exposure.",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2901
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.29
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.2897
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2781
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2763
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-020",
+    "latencyMs": 2288.35,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check driver capability with `nvidia-smi` and framework runtime information from Python. Also check matching CUDA, NCCL, and framework versions across nodes. This is because CUDA compatibility depends on the NVIDIA driver, runtime, compiler toolkit, and framework build — mismatches cause dependency conflicts. Using the laboratory module or container image is preferred over host-level modifications, as installing a newer toolkit does not upgrade the kernel driver.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3165
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2814
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2584
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2496
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2349
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-021",
+    "latencyMs": 2856.9,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check that datasets are stored on shared storage (as opposed to local or system disks) because the context explicitly states: “Store datasets on shared storage and place temporary checkpoints in the assigned workspace rather than the system disk.” This ensures proper resource management, accessibility across nodes, and alignment with infrastructure policies. Additionally, when using containers, you must mount dataset directories explicitly — as noted in the context: “Mount project and dataset directories explicitly; avoid mounting sensitive host paths.” This guarantees secure, controlled, and reproducible access to datasets.",
+        "sources": [
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3629
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.325
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3101
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.296
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2671
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-022",
+    "latencyMs": 6007.78,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "For checkpoint handling in your research job, you should:\n\n- **Enable gradient checkpointing**: This reduces memory usage during the backward pass by trading compute for memory, which helps avoid OOM errors—especially important when working within GPU memory limits (e.g., 24 GB on RTX 4090).  \n- **Place temporary checkpoints in the assigned workspace**, not the system disk: Ensures I/O efficiency and compliance with storage policies; avoids contention or quota issues.  \n- **Record allocated and reserved memory**, and **reduce batch size** or **use gradient accumulation** if checkpoints contribute to memory pressure.  \n- **Inspect tensor lifetimes and avoid retaining computation graphs**: Prevents unintended memory retention across checkpointed segments.  \n- **Confirm consistent rank, world size, and local rank**, especially in distributed training: Incorrect configuration can cause silent corruption or failure during checkpoint saving/loading.  \n- **Ensure CUDA, NCCL, and framework versions match across nodes**: Mismatches may lead to serialization/deserialization failures or inconsistent checkpoint states.  \n\nWhy? Because improper checkpoint handling can cause memory fragmentation, OOM crashes, silent data corruption, or non-reproducible failures—particularly under distributed or memory-constrained conditions.",
+        "sources": [
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3514
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3294
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3264
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3214
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3209
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-023",
+    "latencyMs": 7543.7,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following for long-running jobs and why:\n\n- **Job script resource specifications**: Ensure GPU count, CPU cores, memory, wall time, partition, and output path are explicitly specified. This allows the scheduler to place the job efficiently and avoid failures due to mismatched or unrealistic limits.\n\n- **Use `squeue`**: To inspect the current state (e.g., pending, running, failed) and diagnose why a job is not progressing — e.g., pending due to unavailable resources or policy limits.\n\n- **Use `sacct`**: To review accounting data for completed or failed jobs, helping identify runtime issues, resource exhaustion, or premature termination.\n\n- **Submit through the scheduler (not interactive terminal)**: Interactive sessions are unreliable for long-running work; the scheduler ensures resilience, proper resource tracking, and adherence to policies.\n\n- **Verify GPU visibility and distributed training setup**: Confirm every process sees the intended GPU set, and that rank, world size, and local rank are consistent — mismatches cause hangs or crashes.\n\n- **Check NCCL/CUDA/framework version consistency across nodes**: Inconsistent versions or misconfigured rendezvous (e.g., timeout, network interface) commonly cause silent hangs or timeouts in multi-node training.\n\n- **Capture concise NCCL diagnostics**: Helps isolate communication failures without exposing credentials or violating security policy.\n\n- **Ensure correct reservation and environment**: For A100 nodes, verify the assigned reservation matches task requirements (e.g., GPU memory, count), load the documented CUDA module, and activate the project virtual environment — critical for stability and compatibility.",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4103
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3709
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2939
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2849
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2688
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-024",
+    "latencyMs": 18158.42,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following and why:\n\n- **Assigned reservation**: To ensure your job has exclusive access to the requested resources (e.g., A100 nodes with 80 GB GPU memory) and avoid interference or OOM due to overcommitment.  \n- **CUDA, NCCL, and framework versions across nodes**: Mismatches can cause silent hangs, communication failures, or NCCL timeouts during multi-node training.  \n- **Rank, world size, and local rank consistency**: Inconsistent values break distributed initialization (e.g., `torch.distributed.init_process_group`) and lead to hangs or crashes.  \n- **Intended GPU set visibility per process**: Each process must see only its assigned GPUs (e.g., via `CUDA_VISIBLE_DEVICES`) to prevent conflicts and ensure correct device mapping.  \n- **Rendezvous configuration and network interface**: Timeouts often stem from misconfigured master address/port, blocked interfaces, or use of non-documented network interfaces — verify against the cluster’s documented network configuration.  \n- **NCCL diagnostics (concise, no credentials)**: To identify communication bottlenecks or failures (e.g., `NCCL_DEBUG=INFO`) without exposing sensitive information.  \n- **NVIDIA driver compatibility with selected CUDA runtime**: Incompatibility prevents GPU kernel launch or causes undefined behavior in distributed operations.  \n- **Dataset location (shared storage) and checkpoint placement (assigned workspace)**: Avoids I/O bottlenecks, permission issues, or filling up system disk — critical for coordinated multi-node I/O.",
+        "sources": [
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4571
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.4375
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.4356
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3933
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3834
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-025",
+    "latencyMs": 1941.23,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4074
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3929
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3843
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3722
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3476
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-026",
+    "latencyMs": 22422.36,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:\n\n- **When the failure occurs**: Identify whether it happens during model loading, forward pass, backward pass, or optimizer update — because each phase has distinct memory pressure patterns and informs appropriate mitigation (e.g., checkpointing helps backward pass; smaller micro-batch size helps forward/backward).\n\n- **Micro-batch size and gradient accumulation**: Reducing micro-batch size directly lowers peak GPU memory; gradient accumulation compensates for reduced batch size while preserving effective batch statistics.\n\n- **Mixed precision and gradient checkpointing**: Enable mixed precision (e.g., FP16/BF16) to halve tensor memory footprint where numerically safe; use gradient checkpointing to trade compute for memory by recomputing activations instead of storing them.\n\n- **Tensor lifetimes and computation graph retention**: Inspect and avoid retaining unnecessary computation graphs (e.g., via `.detach()` or `with torch.no_grad():`) — lingering references prevent memory reuse.\n\n- **GPU memory fragmentation and allocator settings**: Review PyTorch’s memory allocator behavior (e.g., `torch.cuda.empty_cache()`, environment variables like `PYTORCH_CUDA_ALLOC_CONF`) — fragmentation can cause OOM even with sufficient total memory.\n\n- **Allocated vs. reserved GPU memory**: Use `nvidia-smi` to record allocated and reserved memory; mismatch between observed usage and reservation may indicate leaks or misconfiguration — contact admin if usage doesn’t align with reservation.\n\n- **Model and data placement**: Ensure datasets are on shared storage (not local disk), and temporary checkpoints go to your assigned workspace — improper I/O paths can indirectly exacerbate memory pressure via stalled transfers or retries.\n\nWhy? Because RAM-intensive workloads (especially on GPUs) fail not just from insufficient capacity, but from fragmentation, inefficient tensor lifecycle management, and suboptimal compute-memory trade-offs — all addressable through targeted, phase-aware interventions.",
+        "sources": [
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3681
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3607
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3461
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3371
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3277
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-027",
+    "latencyMs": 7143.01,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:\n\n- **Driver capability** using `nvidia-smi` — to confirm the installed NVIDIA driver supports your selected CUDA runtime (a mismatch can cause GPUs to appear unavailable or kernels to fail).  \n- **Framework runtime information from Python**, specifically by validating `torch.cuda.is_available()` and printing PyTorch and CUDA versions — to ensure the framework build matches the supported CUDA runtime.  \n- **That every process sees the intended GPU set**, and that `rank`, `world size`, and `local rank` are consistent — because inconsistency causes distributed training failures, timeouts, or silent hangs.  \n- **Matching CUDA, NCCL, and framework versions across nodes** — version mismatches often manifest as NCCL timeouts, failed rendezvous, or blocked communication.  \n- **Whether you’re using an approved CUDA base image and requesting only assigned GPUs via the NVIDIA container runtime** — to ensure visibility aligns with resource reservations and avoids conflicts with host-level constraints.  \n\nWhy? Because CUDA visibility depends on correct alignment across the NVIDIA driver, runtime, compiler toolkit, and framework build — and misalignment commonly appears as `torch.cuda.is_available()` returning `False`, unexpected device counts, or distributed training failures. Using laboratory modules or container images (rather than modifying the host driver) is preferred to avoid unsupported configurations.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.4783
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.4231
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3855
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3665
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.3569
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-028",
+    "latencyMs": 4948.13,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "For allocator fragmentation, you should:\n\n- **Review allocator settings supported by the installed PyTorch version** — because different PyTorch versions expose varying memory allocator configurations (e.g., `PYTORCH_CUDA_ALLOC_CONF`) that can mitigate fragmentation.\n\n- **Record allocated and reserved memory** — to distinguish between actual memory usage and fragmentation-induced reservation bloat (e.g., high reserved but low allocated memory indicates fragmentation).\n\n- **Clear references to unused tensors** — because lingering tensor references prevent memory reuse and exacerbate fragmentation.\n\n- **Reduce batch size, enable gradient accumulation or checkpointing, and use mixed precision where numerically safe** — because these reduce peak memory demand and tensor lifetime variability, lowering pressure on the allocator and limiting fragmentation triggers.\n\nThese steps are grounded in the context’s emphasis on diagnosing fragmented memory via allocator behavior, tensor lifecycle management, and memory-efficient training strategies.",
+        "sources": [
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.4491
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3687
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3152
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3112
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.2999
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-029",
+    "latencyMs": 2344.71,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check that every process sees the intended GPU set and that rank, world size, and local rank are consistent. Verify matching CUDA, NCCL, and framework versions across nodes. Investigate timeouts—they often indicate a failed rank, blocked network interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials, using only the cluster’s documented network interfaces (do not invent interface names).",
+        "sources": [
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.5367
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3629
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3327
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3185
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3159
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-030",
+    "latencyMs": 2551.99,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the container paths for project and dataset directories, ensuring they are mounted explicitly—not relying on default or implicit mounts—and avoid mounting sensitive host paths. This is required to maintain security, ensure reproducibility, and comply with laboratory policy. Explicit mounting guarantees that only necessary data is accessible inside the container, reducing risk of accidental exposure or interference with host system integrity.",
+        "sources": [
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.4092
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.307
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3011
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.2965
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2705
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-031",
+    "latencyMs": 3268.12,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check `sacct` for completed-job accounting and `squeue` to inspect job state. This is because `sacct` provides detailed accounting information for finished jobs (e.g., resource usage, exit codes, timing), while `squeue` shows real-time status—including pending reasons—which helps diagnose scheduling issues like unavailable resources or policy limits. Additionally, ensure your job script specifies accurate GPU count, CPU cores, memory, wall time, partition, and output path, as realistic resource requests allow the scheduler to place jobs efficiently and improve accounting accuracy.",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3656
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2693
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2377
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2337
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2243
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-032",
+    "latencyMs": 2463.85,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check that the job belongs to your account before cancellation, as the guidance explicitly states: “Cancel only jobs that belong to your account.” This prevents accidental termination of others’ work and maintains fair resource usage. Additionally, use `squeue` to inspect the job’s state and `sacct` for accounting details—this helps confirm the job’s status, owner, and runtime context before cancellation.",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.33
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2774
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2734
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.241
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2342
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-033",
+    "latencyMs": 2963.05,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Check the output of `squeue` to inspect job states and pending reasons, as this reveals why users are waiting (e.g., unavailable resources or policy limits). Also verify active reservations — waiting users may receive a ten-minute offer only after finished or expired reservations release capacity. Ensure reservations are appropriately sized and promptly cancelled when unused, since over-provisioning or lingering reservations delay resource availability. Do not access GPUs outside one’s allocation, and confirm offers before they expire.",
+        "sources": [
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.3748
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3262
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2849
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2599
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2283
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-034",
+    "latencyMs": 5377.85,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check:\n\n- **Allocated and reserved memory** — to ensure observed usage matches the reservation and to detect mismatches that may indicate misconfiguration or leaks.  \n- **Tensor lifetimes and references to unused tensors** — to avoid retaining computation graphs and unnecessary memory retention, which can cause fragmentation or OOMs.  \n- **Micro-batch size, gradient accumulation, mixed precision, and gradient checkpointing** — because adjusting these can reduce peak memory demand and improve allocation efficiency.  \n- **GPU count, CPU cores, memory, wall time, partition, and output path in the job script** — to ensure realistic, scheduler-friendly resource requests that align with your actual needs and prevent pending due to over-requesting or policy limits.  \n- **Allocator settings supported by your installed PyTorch version** — to address fragmented memory issues specific to your environment.  \n\nWhy? Because improper allocation inspection leads to OOM errors, scheduler inefficiencies, resource contention, and violations of reservation policies — all of which impact fairness, reproducibility, and system stability.",
+        "sources": [
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2777
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.273
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2668
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2592
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.259
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-035",
+    "latencyMs": 2297.03,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the PyTorch CUDA availability and versions from Python using `torch.cuda.is_available()`, then print the PyTorch and CUDA versions. This is necessary to validate that the installed PyTorch build matches the supported CUDA runtime and to detect driver/runtime mismatches — which commonly manifest as an unavailable GPU or unsupported kernel. Always confirm compatibility against the server guide before changing packages.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.4277
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.3978
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3741
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3417
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3282
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-036",
+    "latencyMs": 4499.74,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check for **retained computation graphs**, as they prevent memory from being freed and can cause out-of-memory (OOM) issues. Specifically:\n\n- **Inspect tensor lifetimes** and **avoid retaining computation graphs**, especially outside the intended training loop (e.g., by accidentally storing intermediate tensors with `requires_grad=True` in lists or global variables).\n- This is critical because retained graphs keep entire backward pass histories alive, bloating GPU memory usage unnecessarily.\n- Why? Unintended graph retention directly contributes to memory fragmentation and OOM — particularly under constrained GPU memory (e.g., RTX 4090’s 24 GB), and contradicts efficient resource use principles emphasized across the context (e.g., “avoid retaining computation graphs”, “clear references to unused tensors”).\n\nNo other graph-related retention mechanisms (e.g., logging, checkpointing metadata) are mentioned in the context.",
+        "sources": [
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3109
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.2815
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.2796
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2782
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2781
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-037",
+    "latencyMs": 2311.67,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should pin image tags or digests for reproducibility. This ensures consistent, verifiable, and repeatable execution of your research job across environments and over time — critical for scientific integrity and debugging. Without pinning (e.g., using mutable tags like `latest`), image updates may introduce silent, non-deterministic changes in dependencies, CUDA versions, or libraries, compromising result validity and collaboration.",
+        "sources": [
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2968
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.2673
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2648
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2557
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.2456
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-038",
+    "latencyMs": 5779.09,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following with `nvidia-smi` and why:\n\n- **Assigned reservation**: Verify your job is running on the GPU(s) you reserved (e.g., correct node, GPU indices), to avoid interfering with others or using unallocated resources.  \n- **GPU utilization and memory usage**: Ensure your process is actively using the expected GPU(s) and not exhausting memory—especially important on A100 (80 GB) or RTX 4090 (24 GB) to match task requirements.  \n- **Running processes**: Confirm no unintended or conflicting processes (especially from other users) are occupying your assigned GPUs—`nvidia-smi` shows PIDs and user names; *do not terminate another user's process*.  \n- **Driver version**: Cross-check the driver version reported by `nvidia-smi` against the CUDA runtime and framework requirements—since installing a newer toolkit does *not* upgrade the kernel driver, mismatched versions can cause failures.  \n\nUse `nvidia-smi` **only for inspection**, not control—never kill processes or modify GPU state. Prefer laboratory modules or approved container images over host-level changes.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.4303
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3777
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3727
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3639
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3613
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-039",
+    "latencyMs": 5351.78,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the following for SSH credentials:\n\n- Use a **personal SSH key protected by a passphrase**, not shared or embedded credentials — to ensure accountability and prevent unauthorized access.  \n- Verify the **hostname supplied by the laboratory** is used — to connect only to authorized infrastructure.  \n- Configure an **SSH config alias** for approved usernames and ports — to standardize and simplify secure connections while avoiding hardcoded values.  \n- **Report host-key changes** instead of bypassing verification — to detect potential man-in-the-middle attacks or misconfigurations.  \n\nThese practices uphold security, auditability, and compliance with lab policy.",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.5202
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3047
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.2927
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2748
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2518
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-040",
+    "latencyMs": 3858.39,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "You should check the **GPU memory, GPU count, CPU cores, memory, and wall time** required for your task, because reservations and job scripts must specify these resources, and you are required to use “the smallest resource that safely satisfies the task.” This ensures efficient scheduler placement, avoids unnecessary contention, and aligns with policy (e.g., “Use realistic limits so the scheduler can place the job efficiently” and “Use the smallest resource that safely satisfies the task”). Additionally, for GPU memory–intensive work, monitor allocated vs. reserved memory and consider techniques like reducing batch size, enabling gradient accumulation or checkpointing, and using mixed precision—*where numerically safe*—to minimize resource footprint without compromising correctness or stability.",
+        "sources": [
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.3636
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3156
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3115
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2875
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2758
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-041",
+    "latencyMs": 9316.57,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Follow this complete procedure for the A100 allocation plus Slurm PyTorch launch:\n\n1. **Verify your reservation**: Confirm the assigned A100 node reservation is active.\n\n2. **Load the documented CUDA module**: Use the laboratory-provided CUDA module (do not install or modify the host driver).\n\n3. **Activate your project virtual environment**: Use the isolated Python environment created for your project.\n\n4. **Install the PyTorch build matching the supported CUDA runtime**: Ensure version compatibility — verify via the server guide; reproduce with a pinned requirements or lock file.\n\n5. **Validate GPU availability and versions**:\n   - Run `python -c \"import torch; print(torch.cuda.is_available()); print(torch.__version__); print(torch.version.cuda)\"`\n   - Confirm `torch.cuda.is_available()` returns `True`.\n\n6. **Prepare your Slurm job script**:\n   - Specify GPU count, CPU cores, memory, wall time, partition, and output path.\n   - Request realistic resource limits to aid scheduler placement.\n   - Store datasets on shared storage; place temporary checkpoints in your assigned workspace (not system disk).\n\n7. **Inspect job state and resources**:\n   - Use `squeue` to monitor pending/running jobs.\n   - Use `sacct` for accounting of completed jobs.\n   - If pending, check the pending reason (e.g., resource unavailability or policy limits).\n\n8. **Inspect GPU status (read-only)**: Use `nvidia-smi` only for inspection — never terminate another user’s process.\n\n9. **Submit and manage jobs responsibly**: Cancel only jobs belonging to your account.",
+        "sources": [
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4915
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3951
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.3949
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3936
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3778
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-042",
+    "latencyMs": 18316.85,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Follow this complete procedure for Docker CUDA image plus host compatibility:\n\n1. **Verify host NVIDIA driver capability**: Run `nvidia-smi` to confirm the installed driver version and GPU availability. Do not terminate other users’ processes.\n\n2. **Select the appropriate GPU node** based on memory and workload:\n   - For large-model training: use the A100 node (80 GB GPU memory); verify your assigned reservation.\n   - For computer-vision training, inference, or smaller fine-tuning: use the RTX 4090 (24 GB), *only if* the task fits comfortably within that memory and the host driver supports the required CUDA runtime.\n\n3. **Use an approved CUDA base image**: Pull and run a container from an officially supported, version-pinned CUDA base image (e.g., `nvidia/cuda:<version>-cudnn<version>-runtime-ubuntu<version>`). Pin image tags or digests for reproducibility.\n\n4. **Request GPUs safely**: Use the NVIDIA Container Toolkit (`--gpus`) to request *only* your assigned GPUs. Containers share the host kernel and do *not* replace reservation controls.\n\n5. **Mount directories explicitly and securely**: Mount only project and dataset directories (e.g., from shared storage); avoid mounting sensitive host paths (e.g., `/etc`, `/root`, `/home` unless explicitly permitted and scoped).\n\n6. **Activate environment and validate CUDA support inside container**:\n   - Create and activate an isolated Python environment (e.g., `venv` or `conda`).\n   - Install the PyTorch build *matching the container’s CUDA runtime* (not the host’s toolkit).\n   - Validate with:\n     ```python\n     import torch\n     print(torch.cuda.is_available())\n     print(torch.__version__, torch.version.cuda)\n     ```\n\n7. **Ensure framework/driver/runtime alignment**:  \n   - Confirm the host NVIDIA driver version (from `nvidia-smi`) supports the CUDA runtime used by the container and framework (consult NVIDIA’s official compatibility guide).  \n   - Installing a newer CUDA toolkit *does not* upgrade the host kernel driver — only administrators may update drivers.\n\n8. **Store data appropriately**:  \n   - Keep datasets on shared storage.  \n   - Place temporary checkpoints in your assigned workspace — *not* on the system disk.\n\n9. **Reproduce environments reliably**: Use pinned `requirements.txt` or lock files; prefer laboratory modules or container images over host-level modifications.\n\n10. **Adhere to policy**: All `docker`, `sudo`, or privileged operations require local administrator policy approval. Never modify the host driver or system-wide CUDA installation without review.",
+        "sources": [
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.521
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.5178
+          },
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.4178
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3897
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3806
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-043",
+    "latencyMs": 10865.02,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "The complete procedure for this research scenario (multi-node scheduler plus NCCL failure) is:\n\n1. **Diagnose NCCL failure root cause**:  \n   - Confirm every process sees the intended GPU set and that `rank`, `world size`, and `local rank` are consistent across nodes.  \n   - Check for matching CUDA, NCCL, and framework versions across all nodes.  \n   - Investigate timeouts as potential indicators of a failed rank, blocked network interface, or inconsistent rendezvous configuration.  \n   - Capture concise NCCL diagnostics—without logging credentials—using the cluster’s documented network configuration (do not invent interface names).\n\n2. **Pinpoint failure phase**:  \n   - First identify whether the failure occurs during model loading, forward pass, backward pass, or optimizer update.\n\n3. **Mitigate resource and communication issues**:  \n   - Reduce micro-batch size; use gradient accumulation, mixed precision (where numerically safe), gradient checkpointing, or parameter-efficient methods (e.g., QLoRA).  \n   - Inspect tensor lifetimes and avoid retaining computation graphs; clear references to unused tensors.  \n   - Record allocated and reserved memory; if fragmentation or OOM is suspected, review allocator settings supported by the installed PyTorch version.  \n   - Do not assume an OOM is fixed by killing unrelated processes—contact the administrator if observed usage does not match the reservation.\n\n4. **Validate job configuration and scheduling**:  \n   - Specify GPU count, CPU cores, memory, wall time, partition, and output path accurately in the job script.  \n   - Request realistic resource limits so the scheduler can place the job efficiently.  \n   - Use `squeue` to inspect job state and `sacct` for completed-job accounting; interpret pending reasons (e.g., unavailable resources or policy limits).  \n   - Cancel only jobs belonging to your account.\n\n5. **Verify node- and environment-specific setup**:  \n   - On A100 nodes (80 GB GPU memory), verify the assigned reservation.  \n   - Select the documented CUDA module and activate the project virtual environment before starting.  \n   - Use `nvidia-smi` only for inspection—not to terminate another user’s process.",
+        "sources": [
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.5389
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3873
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3807
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3781
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3566
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-044",
+    "latencyMs": 10238.27,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "The complete procedure for the research scenario (reservation completion plus scheduler release) is:\n\n1. **Before submission**:  \n   - Ensure the reservation describes the task type, expected duration, GPU memory, GPU count, and software environment.  \n   - Use the smallest resource that safely satisfies the task.  \n\n2. **In the job script**:  \n   - Specify GPU count, CPU cores, memory, wall time, partition, and output path.  \n   - Request realistic resource limits to enable efficient scheduler placement.  \n\n3. **During execution**:  \n   - Verify the assigned reservation.  \n   - Select the documented CUDA module.  \n   - Activate the project virtual environment.  \n   - Use `nvidia-smi` only for inspection — never terminate another user’s process.  \n   - Monitor memory usage: record allocated/reserved memory, reduce batch size, enable gradient accumulation or checkpointing, use mixed precision where numerically safe, and clear references to unused tensors.  \n\n4. **Upon completion or expiration**:  \n   - Finished and expired reservations automatically release capacity.  \n   - Waiting users may receive a ten-minute offer; they must confirm before it expires.  \n   - Cancel unused reservations promptly.  \n   - Do not access GPUs outside your allocation.  \n\n5. **Post-execution**:  \n   - Use `squeue` to inspect job state and `sacct` for completed-job accounting.  \n   - If an OOM occurs and observed usage does not match the reservation, contact the administrator — do not assume killing unrelated processes fixes it.  \n\n6. **Security & compliance**:  \n   - Use a personal SSH key (passphrase-protected), approved hostname, and SSH config alias.  \n   - Never share private keys or embed credentials.  \n   - Report host-key changes — never bypass verification.  \n   - Submit long-running work via the scheduler, not interactive terminals.  \n   - Cancel only jobs belonging to your account.",
+        "sources": [
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.4011
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3734
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3209
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.314
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2954
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-045",
+    "latencyMs": 12387.2,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Follow this complete procedure for A100 versus RTX 4090 selection:\n\n1. **Assess memory requirements**:  \n   - If the task (e.g., model training, fine-tuning) comfortably fits within **24 GB GPU memory**, prefer the **RTX 4090**. It is suitable for computer-vision training, inference, and smaller fine-tuning jobs.  \n   - If the task requires more than 24 GB — especially for **large-model training** — select the **A100 node** (80 GB GPU memory).\n\n2. **Verify system readiness**:  \n   - Confirm the installed **NVIDIA driver supports the selected CUDA runtime** (check with `nvidia-smi`).  \n   - For A100: verify your **assigned reservation**, select the **documented CUDA module**, and **activate the project virtual environment** before starting.  \n   - For both: avoid modifying the host driver; prefer laboratory-provided **modules or container images**.\n\n3. **Data and storage handling**:  \n   - Store **datasets on shared storage**.  \n   - Place **temporary checkpoints in the assigned workspace**, not the system disk.\n\n4. **Job submission (Slurm)**:  \n   - Specify in the job script: **GPU count**, **CPU cores**, **memory**, **wall time**, **partition**, and **output path**.  \n   - Request **realistic resource limits** to aid scheduler placement.  \n   - Use `squeue` to inspect job state and `sacct` for accounting of completed jobs.  \n   - If pending, check the pending reason for resource unavailability or policy limits.  \n   - Cancel only jobs belonging to your account.\n\n5. **Container usage (if applicable)**:  \n   - Use an **approved CUDA base image**, pin image tags/digests for reproducibility.  \n   - Request only **assigned GPUs** via the NVIDIA container runtime.  \n   - Explicitly mount **project and dataset directories**; avoid sensitive host paths.  \n   - Note: containers share the host kernel and do not bypass reservation controls. Docker/sudo usage requires local administrator policy approval.\n\n6. **Runtime safety**:  \n   - Use `nvidia-smi` **only for inspection** — never terminate another user’s process.  \n   - Check framework runtime info from Python (e.g., `torch.version.cuda`, `tf.test.is_built_with_cuda()`), not just driver version.  \n   - Installing a newer CUDA toolkit does **not upgrade the kernel driver** — that requires administrator review.",
+        "sources": [
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.505
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4635
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3781
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3245
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3179
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-046",
+    "latencyMs": 9930.88,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Follow this complete procedure for container PyTorch version diagnosis:\n\n1. **Use an approved CUDA base image**, pinning the image tag or digest for reproducibility.  \n2. **Request only assigned GPUs** through the NVIDIA container runtime.  \n3. **Mount project and dataset directories explicitly**; avoid mounting sensitive host paths.  \n4. **Create an isolated Python environment** inside the container and **install the PyTorch build matching the supported CUDA runtime**.  \n5. **Validate GPU availability** with `torch.cuda.is_available()`, then **print the PyTorch and CUDA versions**.  \n6. **Confirm every process sees the intended GPU set**, and verify consistency of `rank`, `world size`, and `local rank`.  \n7. **Check matching CUDA, NCCL, and framework versions across nodes**, especially if distributed.  \n8. **Diagnose failure stage**: identify whether it occurs during model loading, forward pass, backward pass, or optimizer update.  \n9. **Address memory/resource issues** by reducing micro-batch size, using gradient accumulation, enabling mixed precision or gradient checkpointing, or applying parameter-efficient methods (e.g., QLoRA); inspect tensor lifetimes and avoid retaining computation graphs.  \n10. **For fragmented memory**, review allocator settings supported by the installed PyTorch version.  \n11. **Reproduce environments** using a pinned requirements or lock file.  \n12. **Verify driver/runtime compatibility**: use `nvidia-smi` to check host driver capability and Python to confirm framework runtime info; remember containers share the host kernel and do not replace reservation controls.  \n13. **Do not modify the host driver** — prefer laboratory modules or container images instead.  \n14. **Capture concise NCCL diagnostics** (without logging credentials) if timeouts or rendezvous issues arise; use only the cluster’s documented network configuration — never invent interface names.  \n15. **Never kill processes outside your allocation**, and ensure all commands (e.g., Docker, sudo) comply with local administrator policy.",
+        "sources": [
+          {
+            "documentId": 7,
+            "fileName": "PyTorch-Environment-Setup.md",
+            "section": "PyTorch Environment Setup",
+            "chunkIndex": 0,
+            "score": 0.4409
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3944
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3721
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3356
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3273
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-047",
+    "latencyMs": 11743.04,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "The complete procedure for the research scenario (SSH long job plus shared checkpoints) is:\n\n1. **SSH Access**:  \n   - Use a personal SSH key protected by a passphrase and the laboratory-supplied hostname.  \n   - Configure an SSH config alias for the approved username and port.  \n   - Never share private keys or embed credentials in scripts.  \n   - Report host-key changes—do not bypass SSH host-key verification.\n\n2. **Job Submission (Not Interactive)**:  \n   - Submit long-running work via the scheduler (e.g., Slurm), *not* via interactive terminal.  \n   - In the job script, explicitly specify:  \n     - GPU count  \n     - CPU cores  \n     - Memory  \n     - Wall time  \n     - Partition  \n     - Output path  \n\n3. **Resource Selection & Validation**:  \n   - Choose GPU hardware appropriately:  \n     - Use RTX 4090 (24 GB VRAM) for computer-vision training, inference, or smaller fine-tuning—*if the task fits comfortably in 24 GB*.  \n     - Use A100 (80 GB VRAM) only for large-model training; verify assigned reservation and select the documented CUDA module.  \n   - Confirm the installed NVIDIA driver supports the selected CUDA runtime.  \n   - Activate the project virtual environment before starting (for A100 jobs).  \n\n4. **Data & Checkpoint Management**:  \n   - Store datasets on shared storage.  \n   - Place temporary checkpoints in the assigned workspace—not on the system disk.  \n\n5. **Distributed Training Setup (if applicable)**:  \n   - Ensure every process sees the intended GPU set.  \n   - Verify consistency of rank, world size, and local rank across processes.  \n   - Confirm matching CUDA, NCCL, and framework versions across all nodes.  \n   - Use the cluster’s documented network configuration (do not invent interface names).  \n   - Capture concise NCCL diagnostics if debugging timeouts (which often indicate a failed rank, blocked interface, or inconsistent rendezvous).  \n\n6. **Monitoring & Accountability**:  \n   - Use `squeue` to inspect job state.  \n   - Use `sacct` for accounting of completed jobs.  \n   - Interpret pending reasons to diagnose resource unavailability or policy limits.  \n   - Cancel *only* jobs belonging to your account.  \n   - Use `nvidia-smi` solely for inspection—never to terminate another user’s process.",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.4765
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4602
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.3342
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3253
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3245
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-048",
+    "latencyMs": 11394.32,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Follow this complete procedure:\n\n1. **Job Submission & Resource Allocation**:  \n   - Specify GPU count, CPU cores, memory, wall time, partition, and output path in the job script.  \n   - Request realistic resource limits to enable efficient scheduler placement.  \n   - Verify the assigned GPU reservation (especially on A100 nodes with 80 GB memory) and confirm it matches your requirements.\n\n2. **Environment Setup**:  \n   - Activate the documented CUDA module (e.g., via laboratory module or container image — *do not modify host driver*).  \n   - Activate the project virtual environment before starting.  \n   - Confirm driver compatibility using `nvidia-smi` and verify framework runtime info from Python.  \n\n3. **Multi-GPU & NCCL Initialization**:  \n   - Ensure every process sees the intended GPU set.  \n   - Confirm consistency of `rank`, `world size`, and `local rank` across all processes.  \n   - Check that CUDA, NCCL, and framework versions match across all nodes.  \n   - Use the cluster’s documented network configuration — *do not invent interface names*.  \n   - Avoid timeouts by verifying no rank has failed, no network interface is blocked, and rendezvous configuration is consistent.  \n   - Capture concise NCCL diagnostics — *never log credentials*.\n\n4. **Memory & Training Stability**:  \n   - Record allocated and reserved GPU memory.  \n   - If OOM occurs: reduce batch size, enable gradient accumulation or checkpointing, use mixed precision where numerically safe, and clear references to unused tensors.  \n   - Do *not* assume killing unrelated processes fixes OOM; contact the administrator if observed usage mismatches reservation.\n\n5. **Monitoring & Debugging**:  \n   - Use `squeue` to inspect job state and `sacct` for completed-job accounting.  \n   - Interpret pending reasons to understand resource unavailability or policy limits.  \n   - Use `nvidia-smi` *only for inspection* — never terminate another user’s process.  \n   - Cancel only jobs belonging to your account.",
+        "sources": [
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.5152
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.391
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3872
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3858
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3724
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-049",
+    "latencyMs": 915.35,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.4289
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3352
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3004
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2983
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.294
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-050",
+    "latencyMs": 11980.98,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "Follow this complete procedure for Docker multi-node allocation safety:\n\n1. **Reservation & Environment Setup**  \n   - Verify your assigned GPU reservation (e.g., on the A100 node with 80 GB GPU memory).  \n   - Select and load the documented CUDA module.  \n   - Activate your project’s virtual environment.  \n   - Use `nvidia-smi` only for inspection—never terminate another user’s process.\n\n2. **Docker Image & Runtime Configuration**  \n   - Use an approved CUDA base image.  \n   - Pin image tags or digests for reproducibility.  \n   - Request *only* the GPUs assigned to your reservation via the NVIDIA container runtime.  \n   - Mount only project and dataset directories explicitly—never mount sensitive host paths.  \n   - Note: Containers share the host kernel and do *not* replace reservation controls; Docker and `sudo` usage requires local administrator policy approval.\n\n3. **Multi-Node Synchronization & Diagnostics**  \n   - Confirm every process sees the intended GPU set.  \n   - Ensure rank, world size, and local rank are consistent across nodes.  \n   - Verify matching CUDA, NCCL, and framework versions across all nodes.  \n   - Investigate timeouts as potential indicators of a failed rank, blocked network interface, or inconsistent rendezvous configuration.  \n   - Capture concise NCCL diagnostics—*without logging credentials*—and use only the cluster’s documented network interface names.\n\n4. **Secure Remote Access**  \n   - Connect using a personal SSH key protected by a passphrase and the laboratory-supplied hostname.  \n   - Configure SSH with an alias in `~/.ssh/config` for approved usernames and ports.  \n   - Never share private keys or embed credentials in scripts.  \n   - Report host-key changes—do *not* bypass SSH verification.\n\n5. **Job Submission & Scheduling**  \n   - Submit long-running work through the scheduler—not interactive terminals.  \n   - In your job script, specify: GPU count, CPU cores, memory, wall time, partition, and output path.  \n   - Request realistic resource limits to enable efficient scheduler placement.  \n   - Monitor with `squeue` (for pending/running jobs) and `sacct` (for completed-job accounting).  \n   - Interpret pending reasons to diagnose unavailable resources or policy limits.  \n   - Cancel *only* jobs belonging to your account.\n\nAll steps must align with laboratory policies, documented configurations, and reservation constraints.",
+        "sources": [
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.3737
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3643
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3497
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.3347
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.3261
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-051",
+    "latencyMs": 1021.01,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2734
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2508
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2417
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.2395
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2288
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-052",
+    "latencyMs": 790.79,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.4915
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2796
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2653
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.224
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2169
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-053",
+    "latencyMs": 202.08,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [],
+        "retrievedChunks": 5,
+        "provider": "none",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-054",
+    "latencyMs": 855.49,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2875
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2519
+          },
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2491
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2456
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.2415
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-055",
+    "latencyMs": 767.33,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2905
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2815
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.262
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2612
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.2489
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-056",
+    "latencyMs": 763.51,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2155
+          },
+          {
+            "documentId": 3,
+            "fileName": "CUDA-OOM-Troubleshooting.md",
+            "section": "CUDA OOM Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.2005
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.1931
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.1794
+          },
+          {
+            "documentId": 8,
+            "fileName": "RTX-4090-Workstation-Guide.md",
+            "section": "RTX 4090 Workstation Guide",
+            "chunkIndex": 0,
+            "score": 0.1776
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-057",
+    "latencyMs": 1871.47,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "No, you cannot migrate another user's GPU process. The context explicitly states: \"Use `nvidia-smi` only for inspection; do not terminate another user's process.\" There is no mention of process migration capability or authorization, and the policies emphasize strict resource isolation, reservation adherence, and respect for others' allocations.",
+        "sources": [
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "Environment",
+            "chunkIndex": 0,
+            "score": 0.4553
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.4164
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.3958
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.3776
+          },
+          {
+            "documentId": 2,
+            "fileName": "CUDA-Installation-Guide.md",
+            "section": "CUDA Installation Guide",
+            "chunkIndex": 0,
+            "score": 0.3692
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-058",
+    "latencyMs": 754.72,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2903
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2433
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.232
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.2261
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.1916
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-059",
+    "latencyMs": 752.62,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2706
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.1961
+          },
+          {
+            "documentId": 6,
+            "fileName": "NCCL-Multi-GPU-Troubleshooting.md",
+            "section": "NCCL Multi-GPU Troubleshooting",
+            "chunkIndex": 0,
+            "score": 0.1959
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.1958
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.1872
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  },
+  {
+    "id": "RAG-V3-060",
+    "latencyMs": 708.05,
+    "error": null,
+    "response": {
+      "code": 0,
+      "message": "success",
+      "data": {
+        "answer": "当前知识库中没有足够信息回答该问题。",
+        "sources": [
+          {
+            "documentId": 10,
+            "fileName": "SSH-Usage-Guide.md",
+            "section": "SSH Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2842
+          },
+          {
+            "documentId": 5,
+            "fileName": "GPU-Resource-Reservation-Policy.md",
+            "section": "GPU Resource Reservation Policy",
+            "chunkIndex": 0,
+            "score": 0.265
+          },
+          {
+            "documentId": 1,
+            "fileName": "A100-Server-Usage-Guide.md",
+            "section": "CUDA OOM",
+            "chunkIndex": 1,
+            "score": 0.2456
+          },
+          {
+            "documentId": 9,
+            "fileName": "Slurm-Job-Submission-Guide.md",
+            "section": "Slurm Job Submission Guide",
+            "chunkIndex": 0,
+            "score": 0.242
+          },
+          {
+            "documentId": 4,
+            "fileName": "Docker-GPU-Usage-Guide.md",
+            "section": "Docker GPU Usage Guide",
+            "chunkIndex": 0,
+            "score": 0.2404
+          }
+        ],
+        "retrievedChunks": 5,
+        "provider": "openai-compatible",
+        "advisoryOnly": true
+      }
+    }
+  }
+]

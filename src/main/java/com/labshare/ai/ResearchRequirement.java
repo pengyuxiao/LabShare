@@ -1,0 +1,2 @@
+package com.labshare.ai; import java.math.BigDecimal; import java.util.List;
+public record ResearchRequirement(TaskType taskType,AiFramework framework,String modelScale,TrainingMethod trainingMethod,Integer requiredGpuMemoryGb,Integer preferredGpuCount,Integer minimumGpuCount,Integer requiredCpuCores,Integer requiredMemoryGb,Integer estimatedHours,Boolean multiGpuRequired,Boolean cudaRequired,List<String> preferredGpuModels,BigDecimal confidence) {}

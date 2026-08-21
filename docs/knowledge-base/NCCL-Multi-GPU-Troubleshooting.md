@@ -1,0 +1,2 @@
+# NCCL Multi-GPU Troubleshooting
+Confirm every process sees the intended GPU set and that rank, world size, and local rank are consistent. Check matching CUDA, NCCL, and framework versions across nodes. Timeouts often indicate a failed rank, blocked interface, or inconsistent rendezvous configuration. Capture concise NCCL diagnostics without logging credentials. Do not invent interface names; use the cluster's documented network configuration.

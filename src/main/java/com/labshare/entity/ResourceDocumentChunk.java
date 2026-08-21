@@ -1,0 +1,2 @@
+package com.labshare.entity;import com.baomidou.mybatisplus.annotation.TableName;import lombok.*;
+@Data @EqualsAndHashCode(callSuper=true) @TableName("resource_document_chunk") public class ResourceDocumentChunk extends BaseEntity {private Long documentId;private Long resourceId;private Integer chunkIndex;private String fileName;private String section;private String content;private String metadata;private String embeddingJson;}

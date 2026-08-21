@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "REQ-001",
+    "query": "明天下午，使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-002",
+    "query": "明天下午，想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-003",
+    "query": "明天下午，部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-004",
+    "query": "明天下午，训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-005",
+    "query": "明天下午，TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-006",
+    "query": "明天下午，用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-007",
+    "query": "明天下午，图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-008",
+    "query": "明天下午，数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-009",
+    "query": "明天下午，CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-010",
+    "query": "明天下午，排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-011",
+    "query": "本周实验需要：使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-012",
+    "query": "本周实验需要：想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-013",
+    "query": "本周实验需要：部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-014",
+    "query": "本周实验需要：训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-015",
+    "query": "本周实验需要：TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-016",
+    "query": "本周实验需要：用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-017",
+    "query": "本周实验需要：图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-018",
+    "query": "本周实验需要：数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-019",
+    "query": "本周实验需要：CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-020",
+    "query": "本周实验需要：排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-021",
+    "query": "请帮我安排资源，使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-022",
+    "query": "请帮我安排资源，想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-023",
+    "query": "请帮我安排资源，部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-024",
+    "query": "请帮我安排资源，训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-025",
+    "query": "请帮我安排资源，TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-026",
+    "query": "请帮我安排资源，用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-027",
+    "query": "请帮我安排资源，图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-028",
+    "query": "请帮我安排资源，数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-029",
+    "query": "请帮我安排资源，CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-030",
+    "query": "请帮我安排资源，排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-031",
+    "query": "有一项开发任务：使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-032",
+    "query": "有一项开发任务：想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-033",
+    "query": "有一项开发任务：部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-034",
+    "query": "有一项开发任务：训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-035",
+    "query": "有一项开发任务：TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-036",
+    "query": "有一项开发任务：用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-037",
+    "query": "有一项开发任务：图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-038",
+    "query": "有一项开发任务：数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-039",
+    "query": "有一项开发任务：CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-040",
+    "query": "有一项开发任务：排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-041",
+    "query": "研究组计划使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-042",
+    "query": "研究组计划想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-043",
+    "query": "研究组计划部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-044",
+    "query": "研究组计划训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-045",
+    "query": "研究组计划TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-046",
+    "query": "研究组计划用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-047",
+    "query": "研究组计划图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-048",
+    "query": "研究组计划数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-049",
+    "query": "研究组计划CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-050",
+    "query": "研究组计划排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-051",
+    "query": "我准备使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-052",
+    "query": "我准备想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-053",
+    "query": "我准备部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-054",
+    "query": "我准备训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-055",
+    "query": "我准备TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-056",
+    "query": "我准备用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-057",
+    "query": "我准备图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-058",
+    "query": "我准备数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-059",
+    "query": "我准备CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-060",
+    "query": "我准备排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-061",
+    "query": "临时需要使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-062",
+    "query": "临时需要想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-063",
+    "query": "临时需要部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-064",
+    "query": "临时需要训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-065",
+    "query": "临时需要TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-066",
+    "query": "临时需要用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-067",
+    "query": "临时需要图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-068",
+    "query": "临时需要数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-069",
+    "query": "临时需要CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-070",
+    "query": "临时需要排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-071",
+    "query": "为了复现实验，使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-072",
+    "query": "为了复现实验，想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-073",
+    "query": "为了复现实验，部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-074",
+    "query": "为了复现实验，训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-075",
+    "query": "为了复现实验，TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-076",
+    "query": "为了复现实验，用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-077",
+    "query": "为了复现实验，图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-078",
+    "query": "为了复现实验，数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-079",
+    "query": "为了复现实验，CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-080",
+    "query": "为了复现实验，排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-081",
+    "query": "接下来想使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-082",
+    "query": "接下来想想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-083",
+    "query": "接下来想部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-084",
+    "query": "接下来想训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-085",
+    "query": "接下来想TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-086",
+    "query": "接下来想用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-087",
+    "query": "接下来想图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-088",
+    "query": "接下来想数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-089",
+    "query": "接下来想CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-090",
+    "query": "接下来想排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-091",
+    "query": "今晚要使用 PyTorch QLoRA 微调 7B 模型，需要 48GB 显存、2 张 GPU，预计 10 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "QLORA",
+      "requiredGpuMemoryGb": 48,
+      "minimumGpuCount": 2,
+      "estimatedHours": 10,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-092",
+    "query": "今晚要想在单卡上用 PyTorch 做 7B LoRA 微调，显存至少 40G，大概运行 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "LORA",
+      "requiredGpuMemoryGb": 40,
+      "minimumGpuCount": 1,
+      "estimatedHours": 6,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-093",
+    "query": "今晚要部署一个 PyTorch 大模型推理服务，单张 24GB 显卡，先测试 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "LLM_FINE_TUNING",
+      "framework": "PYTORCH",
+      "trainingMethod": "INFERENCE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 3,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-094",
+    "query": "今晚要训练 YOLO 视觉模型，PyTorch 环境，需 24G 显存，单卡跑 8 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 8,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-095",
+    "query": "今晚要TensorFlow 图像分类训练需要一张 24GB GPU，计划执行 5 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "COMPUTER_VISION_TRAINING",
+      "framework": "TENSORFLOW",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 1,
+      "estimatedHours": 5,
+      "cudaRequired": true,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-096",
+    "query": "今晚要用 PyTorch DDP 做四卡训练，每卡 24G，预计持续 12 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "FULL_FINE_TUNING",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 4,
+      "estimatedHours": 12,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  },
+  {
+    "id": "REQ-097",
+    "query": "今晚要图计算任务不需要 GPU，需要 64 个 CPU 核，运行 4 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GRAPH_COMPUTING",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 4,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-098",
+    "query": "今晚要数据预处理不使用 GPU，希望内存有 128G，今晚运行 3 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 3,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-099",
+    "query": "今晚要CPU 密集型 C++ 编译与测试任务，需要 32 核，预计 6 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "GENERAL_COMPUTE",
+      "framework": "NONE",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": null,
+      "minimumGpuCount": 0,
+      "estimatedHours": 6,
+      "cudaRequired": false,
+      "multiGpuRequired": false
+    }
+  },
+  {
+    "id": "REQ-100",
+    "query": "今晚要排查 NCCL 多卡训练问题，需要两张 24GB GPU 和 PyTorch，约 7 小时",
+    "labelType": "EXPLICIT_EXTRACTION",
+    "groundTruth": {
+      "taskType": "DISTRIBUTED_TRAINING",
+      "framework": "PYTORCH",
+      "trainingMethod": "NOT_APPLICABLE",
+      "requiredGpuMemoryGb": 24,
+      "minimumGpuCount": 2,
+      "estimatedHours": 7,
+      "cudaRequired": true,
+      "multiGpuRequired": true
+    }
+  }
+]

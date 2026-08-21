@@ -1,0 +1,18 @@
+{
+  "datasetSize": 60,
+  "answerableCount": 50,
+  "unanswerableCount": 10,
+  "retrieval": {
+    "recallAt1": 0,
+    "recallAt3": 0,
+    "recallAt5": 0,
+    "mrr": 0
+  },
+  "unanswerableRejectionAccuracy": 0,
+  "answerAccuracy": "NOT_EVALUATED_REQUIRES_HUMAN_LABEL",
+  "faithfulness": "NOT_EVALUATED_REQUIRES_CLAIM_ANNOTATION",
+  "latencyMs": {
+    "average": 24.97093999979067,
+    "p95": 45.126200006052386
+  }
+}
